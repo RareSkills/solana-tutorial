@@ -1,6 +1,6 @@
 # Transferring SOL and building a payment splitter: "msg.value" in Solana
 
-![Hero image showing Transfering SOL and building a payment splitter](https://static.wixstatic.com/media/935a00_b3715afc88894b44aaf8cb8cfc8c4587~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b3715afc88894b44aaf8cb8cfc8c4587~mv2.jpg)
+![Hero image showing Transfering SOL and building a payment splitter](https://cdn.rareskills.io/github-images/d4ce9e25e2d7b0cf-935a00_b3715afc88894b44aaf8cb8cfc8c4587_mv2.jpg)
 
 This tutorial will introduce the mechanism by which Solana Anchor programs can transfer SOL as part of the transaction.
 
@@ -75,7 +75,7 @@ Calling the system program is no different. The system program needs a `Context`
 
 We can now explain the code snippet below:
 
-![cpi_context system_program transfer](https://static.wixstatic.com/media/935a00_7ff8faa78c804a1ba629d33ad93420a9~mv2.png/v1/fill/w_1478,h_435,al_c,q_90,enc_auto/935a00_7ff8faa78c804a1ba629d33ad93420a9~mv2.png)
+![cpi_context system_program transfer](https://cdn.rareskills.io/github-images/08fb2df209218f4d-935a00_7ff8faa78c804a1ba629d33ad93420a9_mv2.png)
 
 We are building a new `CpiContext` which holds what program we are going to call as the first argument (<span style="color:green">green box</span>), and the accounts that will be included as part of that transaction (<span style="color:#c1c146">yellow box</span>). The argument `amount` is not supplied here because amount is not an account.
 
@@ -105,7 +105,7 @@ pub enum Errors {
 }
 ```
 
-<!-- ![res system_program](https://static.wixstatic.com/media/935a00_31a6794a7b484ababb68895357fe3b27~mv2.png/v1/fill/w_1404,h_592,al_c,q_90,enc_auto/935a00_31a6794a7b484ababb68895357fe3b27~mv2.png) -->
+<!-- ![res system_program](https://cdn.rareskills.io/github-images/ede80b6614cbb96e-935a00_31a6794a7b484ababb68895357fe3b27_mv2.png) -->
 
 ## Only the signer can be "from"
 If you call the system program with `from` being an account that is not a `Signer`, then the system program will reject the call. Without a signature, the system program can't know if you authorized the call or not.
@@ -152,7 +152,7 @@ Some items to note:
 
 When we run the code, the expected result is as follows. The print statements are the balance before and after of the recipient's address:
 
-![result sol_sprinter](https://static.wixstatic.com/media/935a00_65cb4a30f02d467ba68d5dcb4f78bdde~mv2.png/v1/fill/w_1405,h_336,al_c,q_90,enc_auto/935a00_65cb4a30f02d467ba68d5dcb4f78bdde~mv2.png)
+![result sol_sprinter](https://cdn.rareskills.io/github-images/fb4292024a52bc27-935a00_65cb4a30f02d467ba68d5dcb4f78bdde_mv2.png)
 
 **Exercise**: Build a Solana program that splits up the incoming SOL evenly among two recipients. You will not be able to accomplish this via function arguments, the accounts need to be in the Context struct.
 
@@ -289,7 +289,7 @@ describe("sol_splitter", () => {
 
 Running the tests shows the before and after balances:
 
-![test result Split SOL](https://static.wixstatic.com/media/935a00_d59f3d33908a4c2fa3a2ccd2feabdf9f~mv2.png/v1/fill/w_1442,h_331,al_c,q_90,enc_auto/935a00_d59f3d33908a4c2fa3a2ccd2feabdf9f~mv2.png)
+![test result Split SOL](https://cdn.rareskills.io/github-images/db292047e0264fb2-935a00_d59f3d33908a4c2fa3a2ccd2feabdf9f_mv2.png)
 
 Here is some commentary on the Rust code:
 

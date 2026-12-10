@@ -1,6 +1,6 @@
 # The Solana clock and other "block" variables
 
-![solana clock](https://static.wixstatic.com/media/935a00_55b04d2394f04f7781fdee936109b747~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_55b04d2394f04f7781fdee936109b747~mv2.jpg)
+![solana clock](https://cdn.rareskills.io/github-images/68d5c971e87cf79a-935a00_55b04d2394f04f7781fdee936109b747_mv2.jpg)
 
 Today we will cover the analogs of all the block variables from Solidity. Not all of them have 1-1 analogs. In Solidity, we have the following commonly used block variables:
 + block.timestamp
@@ -108,7 +108,7 @@ Transaction executed in slot 36:
     Program H52ppiSyiZyYVn1Yr9DgeUKeChktUiPwDfuuo932Uqxy consumed 1597 of 200000 compute units
 ```
 
-<!-- ![test output](https://static.wixstatic.com/media/935a00_85c168cb57ae40b592c769bbebf27b2c~mv2.png/v1/fill/w_1480,h_232,al_c,lg_1,q_85,enc_auto/935a00_85c168cb57ae40b592c769bbebf27b2c~mv2.png) -->
+<!-- ![test output](https://cdn.rareskills.io/github-images/25be21198b937876-935a00_85c168cb57ae40b592c769bbebf27b2c_mv2.png) -->
 Notice the "`Week day is: Wed`" log.
 
 ## block.number in Solana
@@ -203,7 +203,7 @@ Log Messages:
   Program H52ppiSyiZyYVn1Yr9DgeUKeChktUiPwDfuuo932Uqxy success
 ```
 
-<!-- ![test output](https://static.wixstatic.com/media/935a00_f883ec55d8ea49e399403e176d6265d7~mv2.png/v1/fill/w_1480,h_200,al_c,lg_1,q_85,enc_auto/935a00_f883ec55d8ea49e399403e176d6265d7~mv2.png) -->
+<!-- ![test output](https://cdn.rareskills.io/github-images/80144bfdfb9da924-935a00_f883ec55d8ea49e399403e176d6265d7_mv2.png) -->
 
 We can see the latest block hash. Note that because we are deploying to our local node, the block hash we get is that of our local node and not the Solana mainnet.
 

@@ -1,6 +1,6 @@
 # Cost of storage, maximum storage size, and account resizing in Solana
 
-![Solana account rent](https://static.wixstatic.com/media/935a00_0d3663d61dff48bf81ac520eee9261b7~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0d3663d61dff48bf81ac520eee9261b7~mv2.jpg)
+![Solana account rent](https://cdn.rareskills.io/github-images/d2548ad52954afe2-935a00_0d3663d61dff48bf81ac520eee9261b7_mv2.jpg)
 When allocating storage space, the payer must pay a certain number of SOL per byte allocated.
 
 Solana calls this the "rent". This name is a bit misleading because it implies a monthly top-up is required, but this is not always the case. Once the rent is paid, no more payments are needed, even after the two years pass. When two years of rent are paid, the account is considered "rent exempt."
@@ -14,10 +14,10 @@ Although rent is computed on a "per byte" basis, accounts with zero data are not
 However, you do want to be able to anticipate how much storage will cost so you can design your application properly.
 
 If you want a quick estimate, running `solana rent <number of bytes>` in the command line will give you a quick answer:
-![solana rent 32](https://static.wixstatic.com/media/935a00_f4d109b3ccca403aaa4474180b6044be~mv2.png/v1/fill/w_700,h_134,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f4d109b3ccca403aaa4474180b6044be~mv2.png)
+![solana rent 32](https://cdn.rareskills.io/github-images/a99e34fb84eec90c-935a00_f4d109b3ccca403aaa4474180b6044be_mv2.png)
     
 As mentioned earlier, allocating zero bytes is not free:
-![solana rent 0](https://static.wixstatic.com/media/935a00_38db1f0b0eb9473bae5c0d6148f63c1d~mv2.png/v1/fill/w_700,h_134,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_38db1f0b0eb9473bae5c0d6148f63c1d~mv2.png)
+![solana rent 0](https://cdn.rareskills.io/github-images/71c23459e033051e-935a00_38db1f0b0eb9473bae5c0d6148f63c1d_mv2.png)
 
 Let's see how this fee is calculated.
 
@@ -110,7 +110,7 @@ If a wallet ends up getting deleted due to having the balance below the rent exe
 When we initialize an account, we cannot initialize more than 10,240 bytes in size.
 
 **Exercise**: create a basic storage initialization program and set `space=10241`. This is 1 byte higher than the limit. You should see an error like the following:
-![solana account cannot be initialized due to exceeding size limitation](https://static.wixstatic.com/media/935a00_1292e88b8b014ff58682fbd586115fc7~mv2.png/v1/fill/w_1391,h_297,al_c,lg_1,q_90,enc_auto/935a00_1292e88b8b014ff58682fbd586115fc7~mv2.png)
+![solana account cannot be initialized due to exceeding size limitation](https://cdn.rareskills.io/github-images/5cc1fc9174b1c224-935a00_1292e88b8b014ff58682fbd586115fc7_mv2.png)
 
 ## Changing the size of an account
 If you need to increase the size of the account, we can use the `realloc` macro. This may be handy if the account is storing a vector and needs more space. An example is in the `increase_account_size` function and `IncreaseAccountSize` context struct which increases the size by 1,000 bytes (see the ALL CAPS comment in the code below):
@@ -185,7 +185,7 @@ The maximum account size increase per realloc is 10240. The maximum size an acco
 The bulk of the cost of deploying a Solana program comes from paying rent for storing the bytecode. The bytecode is stored in a separate account from the address returned from `anchor deploy`.
 
 The screenshot below shows how to obtain this information:
-![cost of deploying a program](https://static.wixstatic.com/media/935a00_b2995dfebb704e33a45a91b0e2d980de~mv2.png/v1/fill/w_1480,h_568,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_b2995dfebb704e33a45a91b0e2d980de~mv2.png)
+![cost of deploying a program](https://cdn.rareskills.io/github-images/3bd2aa917430951c-935a00_b2995dfebb704e33a45a91b0e2d980de_mv2.png)
 
 A simple hello world program currently costs a little over 2.47 SOL to deploy. The cost can be significantly reduced by writing raw Rust code instead of using the Anchor framework, but we don't recommend doing that until you fully understand all the security risks Anchor eliminates by default.
 

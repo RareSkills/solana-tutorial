@@ -1,6 +1,6 @@
 # Solana programs are upgradeable and do not have constructors
 
-![Hero image showing Anchor deploy](https://static.wixstatic.com/media/935a00_6f744496166444cbbd0621def8ead449~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_6f744496166444cbbd0621def8ead449~mv2.jpg)
+![Hero image showing Anchor deploy](https://cdn.rareskills.io/github-images/3ace92de163c996f-935a00_6f744496166444cbbd0621def8ead449_mv2.jpg)
 
 In this tutorial we will peek behind the scenes of anchor to see how a Solana program gets deployed.
 
@@ -70,13 +70,13 @@ Instead of running `anchor test`, run the following command in the terminal:
 anchor deploy
 ```
 
-![Screenshot for Anchor test](https://static.wixstatic.com/media/935a00_fb4d75f1016144a3bc2e2706c27736f0~mv2.png/v1/fill/w_1480,h_424,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_fb4d75f1016144a3bc2e2706c27736f0~mv2.png)
+![Screenshot for Anchor test](https://cdn.rareskills.io/github-images/7f3750bf7c3b443c-935a00_fb4d75f1016144a3bc2e2706c27736f0_mv2.png)
 
 In the screenshot of the logs above, we can see the point at which the program was deployed.
 
 Now here’s the interesting part. Run `anchor deploy` again:
 
-![Screenshot-upgraded for Anchor test](https://static.wixstatic.com/media/935a00_95bc7ab0a8de400aac1f11e47471b748~mv2.png/v1/fill/w_1480,h_296,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_95bc7ab0a8de400aac1f11e47471b748~mv2.png)
+![Screenshot-upgraded for Anchor test](https://cdn.rareskills.io/github-images/eae09f55dd253b82-935a00_95bc7ab0a8de400aac1f11e47471b748_mv2.png)
 
 The program was deployed to the same address, but this time it was *upgraded*, not deployed.
 
@@ -134,7 +134,7 @@ anchor test --skip-local-validator --skip-deploy
 Now look at the logs terminal:
 
 
-![Screenshot for Anchor test when skipping deploy](https://static.wixstatic.com/media/935a00_177b1f145f08486d94416f73f502c14e~mv2.png/v1/fill/w_1480,h_388,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_177b1f145f08486d94416f73f502c14e~mv2.png)
+![Screenshot for Anchor test when skipping deploy](https://cdn.rareskills.io/github-images/ac43a4f74f198e85-935a00_177b1f145f08486d94416f73f502c14e_mv2.png)
 
 We see that the initialize instruction was executed, but the program was neither deployed nor upgraded, since we used the `--skip-deploy` argument with anchor test.
 

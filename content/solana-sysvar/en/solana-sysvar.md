@@ -1,6 +1,6 @@
 # Solana Sysvars Explained
 
-![Solana Sysvars](https://static.wixstatic.com/media/935a00_b49fad623fe34f7598cfaf32c96e45f1~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_b49fad623fe34f7598cfaf32c96e45f1~mv2.jpg)
+![Solana Sysvars](https://cdn.rareskills.io/github-images/04fb2d66de75b359-935a00_b49fad623fe34f7598cfaf32c96e45f1_mv2.jpg)
 
 In Solana, sysvars are read-only system accounts that give Solana programs access to the blockchain state as well as network information. They are similar to Ethereum global variables, which also enable smart contracts to access network or blockchain state information, but they have unique public addresses like the Ethereum precompiles.
 
@@ -23,17 +23,17 @@ Not all sysvars support the `get` method, and some are deprecated (information o
 ## Differentiating between Solana slots and blocks.
 A slot is a window of time (about 400ms) where a designated leader can produce a block. A slot contains a block (the same kind of block on Ethereum, i.e a list of transactions). However, a slot might not contain a block if the block leader failed to produce a block during that slot. Their relationship is illustrated below:
 
-![solana slots and blocks](https://static.wixstatic.com/media/935a00_fe2b8cf87b1849959603a835b8bcecc1~mv2.jpg/v1/fill/w_1480,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fe2b8cf87b1849959603a835b8bcecc1~mv2.jpg)
+![solana slots and blocks](https://cdn.rareskills.io/github-images/003a19174419aeb3-935a00_fe2b8cf87b1849959603a835b8bcecc1_mv2.jpg)
 
 Although every block maps to exactly one slot, the block hash is not the same as the slot hash. This distinction is evident when clicking on a slot number in an explorer, it opens up the details of a block with a different hash.
 
 Let's take an example from the image below from the Solana block explorer:
-![solana slot hashes](https://static.wixstatic.com/media/935a00_52a0a8a9b7f044d4a191ffa571c7fc49~mv2.png/v1/fill/w_1480,h_922,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_52a0a8a9b7f044d4a191ffa571c7fc49~mv2.png)
+![solana slot hashes](https://cdn.rareskills.io/github-images/02691814688eec5e-935a00_52a0a8a9b7f044d4a191ffa571c7fc49_mv2.png)
 
 The highlighted <span style="color:Green">green number</span> in the image is the slot number **237240962**, and the highlighted <span style="color:#c1c146">yellow text</span> is the slot hash **DYFtWxEdLbos9E6SjZQCMq8z242Yv2bVoj6dzwskd5vZ**. The block hash highlighted in <span style="color:Red">red</span> below is **FzHwFHDAXJBc55rpjShznGCBnC7DsTCjxf3KKAk6hk9T**.
 
 (Other block details are cropped out):
-![solana blockhash](https://static.wixstatic.com/media/935a00_e29af689fdf141098fa7603bce44d797~mv2.png/v1/fill/w_1480,h_354,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_e29af689fdf141098fa7603bce44d797~mv2.png)
+![solana blockhash](https://cdn.rareskills.io/github-images/a63ad0fc642bbe86-935a00_e29af689fdf141098fa7603bce44d797_mv2.png)
 
 We can distinguish between a block and a slot by their unique hashes, even though they have the same numbers.
 
@@ -71,7 +71,7 @@ pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
 ```
 
 Now, run the test on a local Solana node and check the log:
-![solana epoch](https://static.wixstatic.com/media/935a00_1383139e135d4e39b3092482a762dfc4~mv2.png/v1/fill/w_1480,h_92,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_1383139e135d4e39b3092482a762dfc4~mv2.png)
+![solana epoch](https://cdn.rareskills.io/github-images/7e23c4c7a71bdfef-935a00_1383139e135d4e39b3092482a762dfc4_mv2.png)
 
 ### EpochSchedule sysvar
 An epoch in Solana is a period of time that is approximately two days long. SOL can only be staked or unstaked at the start of an epoch. If you stake (or unstake) SOL before the end of an epoch, the SOL is marked as "activating" or "deactivating" while waiting for the epoch to end.
@@ -97,7 +97,7 @@ pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
 ```
 
 After running the test again, the following log will be generated:
-![test output log](https://static.wixstatic.com/media/935a00_f4868db60a144483b36c24b700f934cb~mv2.png/v1/fill/w_1480,h_66,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f4868db60a144483b36c24b700f934cb~mv2.png)
+![test output log](https://cdn.rareskills.io/github-images/bc768e3260d05afa-935a00_f4868db60a144483b36c24b700f934cb_mv2.png)
 
 From the log, we can observe that the EpochSchedule sysvar contains the following fields:
 + **slots_per_epoch** highlighted in <span style="color:#c1c146">yellow</span> holds the number of slots in each epoch, which is 432,000 slots here.
@@ -107,7 +107,7 @@ From the log, we can observe that the EpochSchedule sysvar contains the followin
 
 The reason we see the `first_normal_epoch` and `first_normal_slot` being 0 is because the test validator hasn't been running for two days. If we were to run this command on the mainnet (at time of writing), we would expect to see the `first_normal_epoch` being 576 and the `first_normal_slot` being 248,832,000.
 
-![solana recent epoch](https://static.wixstatic.com/media/935a00_97b5517e14cb4e7ea783b18a25ed7e4d~mv2.png/v1/fill/w_1480,h_802,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_97b5517e14cb4e7ea783b18a25ed7e4d~mv2.png)
+![solana recent epoch](https://cdn.rareskills.io/github-images/2ac026770f821666-935a00_97b5517e14cb4e7ea783b18a25ed7e4d_mv2.png)
 
 ### Rent sysvar
 Once again, we use the `get` method to access the Rent sysvar.
@@ -130,7 +130,7 @@ pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
 ```
 
 Run the test, we get this log:
-![solana rent sysvar](https://static.wixstatic.com/media/935a00_64286e1a2b93484a92a7cbc3839e545b~mv2.png/v1/fill/w_1480,h_64,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_64286e1a2b93484a92a7cbc3839e545b~mv2.png)
+![solana rent sysvar](https://cdn.rareskills.io/github-images/94ffc28bad0074fb-935a00_64286e1a2b93484a92a7cbc3839e545b_mv2.png)
 
 The Rent sysvar in Solana has three key fields:
 + **lamports_per_byte_year**
@@ -224,7 +224,7 @@ describe("sysvars", () => {
 ```
 
 Now, we re-run our test:
-![solana stake history](https://static.wixstatic.com/media/935a00_0729ba11d79245c6b2961b66dcab9279~mv2.png/v1/fill/w_1480,h_64,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0729ba11d79245c6b2961b66dcab9279~mv2.png)
+![solana stake history](https://cdn.rareskills.io/github-images/c8a2e5851b7b4d48-935a00_0729ba11d79245c6b2961b66dcab9279_mv2.png)
 
 Just as mentioned earlier, it returns empty data for our local validator.
 
@@ -320,7 +320,7 @@ describe("sysvars", () => {
 });
 ```
 And run the test:
-![solana sysvar instructions](https://static.wixstatic.com/media/935a00_7a761449386048b5926581b4bd55f2a8~mv2.png/v1/fill/w_1480,h_110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a761449386048b5926581b4bd55f2a8~mv2.png)
+![solana sysvar instructions](https://cdn.rareskills.io/github-images/0d7425655bfc3154-935a00_7a761449386048b5926581b4bd55f2a8_mv2.png)
 
 If we closely examine the log, we can see the program Id, the public key of the sysvar instruction, the serialized data, and other metadata.
 

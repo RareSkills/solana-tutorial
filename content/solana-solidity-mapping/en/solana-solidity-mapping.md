@@ -1,6 +1,6 @@
 # Creating "mappings" and "nested mapping" in Solana
 
-!["Mappings" and "Nested Mappings" in Solana](https://static.wixstatic.com/media/935a00_fcc8fb7861f344a6b54b33647dc34ef2~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_fcc8fb7861f344a6b54b33647dc34ef2~mv2.jpg)
+!["Mappings" and "Nested Mappings" in Solana](https://cdn.rareskills.io/github-images/37df2665e8ec7932-935a00_fcc8fb7861f344a6b54b33647dc34ef2_mv2.jpg)
 
 In the previous tutorials, the `seeds=[]` parameter was always empty. If we put data into it, it behaves like a key or keys in a Solidity mapping.
 

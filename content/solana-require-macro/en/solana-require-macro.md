@@ -1,6 +1,6 @@
 # Require, Revert, and Custom Errors in Solana
 
-![Hero Image showing Error code and Macro](https://static.wixstatic.com/media/935a00_0571a0bf95424f12a489014605ba3cc4~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0571a0bf95424f12a489014605ba3cc4~mv2.jpg)
+![Hero Image showing Error code and Macro](https://cdn.rareskills.io/github-images/ce5d4d1c3052b2c0-935a00_0571a0bf95424f12a489014605ba3cc4_mv2.jpg)
 
 In Ethereum, we often see a require statement restricting the values a function argument can have. Consider the following example:
 

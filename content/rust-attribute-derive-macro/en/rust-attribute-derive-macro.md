@@ -1,6 +1,6 @@
 # Rust Structs and Attribute-like and Custom Derive Macros
 
-![Rust attribute and custom-derive macros](https://static.wixstatic.com/media/935a00_a473f79694fc407290ce620204641d3c~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a473f79694fc407290ce620204641d3c~mv2.jpg)
+![Rust attribute and custom-derive macros](https://cdn.rareskills.io/github-images/5eb95bee4b41f258-935a00_a473f79694fc407290ce620204641d3c_mv2.jpg)
 
 Attribute-like and custom derive macros in Rust are used to take a block of Rust code and modify it in some way at compile time, often to add functionality.
 
@@ -130,7 +130,7 @@ fn main() {
 
 In our tutorial on function-like macros, we saw how macros can expand code like `println!(...)` and `msg!(...)` in large Rust code. The other kind of macros we care about in the context of Solana is the *attribute-like* macro and the *derive* macro. We can see all three (function-like, attribute-like, and derive) macros in the starter program anchor creates:
 
-![Rust attribute and custom-derive macros](https://static.wixstatic.com/media/935a00_7626044154134115afa260e9896b370d~mv2.png/v1/fill/w_1480,h_620,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7626044154134115afa260e9896b370d~mv2.png)
+![Rust attribute and custom-derive macros](https://cdn.rareskills.io/github-images/29454722de532d80-935a00_7626044154134115afa260e9896b370d_mv2.png)
 
 To get an intuition for what the attribute-like macros is doing, we will create two macros: one to add fields to a struct and another that removes them.
 
@@ -316,7 +316,7 @@ fn main() {
 
 When you try to compile it with `cargo run src/main.rs` you will get the following error:
 
-![Error: struct `MyStruct` has no field named `baz`](https://static.wixstatic.com/media/935a00_12dd38aa02e64ed380bc5e5638f26c35~mv2.png/v1/fill/w_1480,h_764,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_12dd38aa02e64ed380bc5e5638f26c35~mv2.png)
+![Error: struct `MyStruct` has no field named `baz`](https://cdn.rareskills.io/github-images/8e057be0a9dd25da-935a00_12dd38aa02e64ed380bc5e5638f26c35_mv2.png)
 
 It may seem odd, because the struct clearly has those fields. However, the attribute-like macro removed them!
 
@@ -375,7 +375,7 @@ A derive macro augments a struct with additional functions.
 ### Macros allow Anchor to hide complexity
 Let's look at the program anchor creates during anchor init again:
 
-![Rust attribute and custom-derive macros](https://static.wixstatic.com/media/935a00_7626044154134115afa260e9896b370d~mv2.png/v1/fill/w_1480,h_620,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7626044154134115afa260e9896b370d~mv2.png)
+![Rust attribute and custom-derive macros](https://cdn.rareskills.io/github-images/29454722de532d80-935a00_7626044154134115afa260e9896b370d_mv2.png)
 
 The attribute `#[program]` is modifying the module behind the scenes. For example, it implements a router that automatically directs incoming blockchain instructions to the appropriate functions within the module.
 

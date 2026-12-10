@@ -1,6 +1,6 @@
 # The unusual syntax of Rust
 
-![The unusual syntax of Rust](https://static.wixstatic.com/media/706568_0ea13ed362d34a8cab96a2198c15d40f~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_0ea13ed362d34a8cab96a2198c15d40f~mv2.jpg)
+![The unusual syntax of Rust](https://cdn.rareskills.io/github-images/43f777ce4011a3bb-706568_0ea13ed362d34a8cab96a2198c15d40f_mv2.jpg)
 
 Readers coming from a Solidity or Javascript background may find Rust's usage and syntax of `&`, `mut`, `<_>`, `unwrap()`, and `?` to be weird (or even ugly). This chapter explains what these terms mean.
 
@@ -168,7 +168,7 @@ pub fn main() {
 
 If we try to compile the code above we will get the following error:
 
-![Error: cannot assign twice](https://static.wixstatic.com/media/935a00_9f8e31ed1b7c4262bc1aad799e83067a~mv2.png/v1/fill/w_1254,h_381,al_c,q_90,enc_auto/935a00_9f8e31ed1b7c4262bc1aad799e83067a~mv2.png)
+![Error: cannot assign twice](https://cdn.rareskills.io/github-images/dfa5c5cd7814b2dd-935a00_9f8e31ed1b7c4262bc1aad799e83067a_mv2.png)
 
 Fortunately, if you forget to include the `mut` keyword, the compiler is usually smart enough to point out the mistake clearly. The following code inserts the mut keyword enabling the code to compile:
 

@@ -1,6 +1,6 @@
 # Tx.origin, msg.sender, and onlyOwner in Solana: identifying the caller
 
-![tx.origin msg.sender onlyOwner in Solana](https://static.wixstatic.com/media/935a00_5b75852d244b42ffa7e441959fac0b18~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5b75852d244b42ffa7e441959fac0b18~mv2.jpg)
+![tx.origin msg.sender onlyOwner in Solana](https://cdn.rareskills.io/github-images/daf543e2bb6f9629-935a00_5b75852d244b42ffa7e441959fac0b18_mv2.jpg)
 
 In Solidity, the `msg.sender` is a global variable that represents the address that called or initiated a function call on a smart contract. The global variable `tx.origin` is the wallet that signed the transaction.
 
@@ -217,7 +217,7 @@ describe("day14", () => {
 We called the initialize function and passed the wallet account (*local Solana wallet account*) in the provider to the `signerAccount` which has the `Signer<'info>` struct, to validate that the wallet account actually signed the transaction. Also remember that Anchor secretly signs any transaction using the wallet account in the provider.
 
 Run test `anchor test --skip-local-validator` , if everything was done correctly, the test should pass:
-![Anchor test passing](https://static.wixstatic.com/media/935a00_a6f122cf3fdf49ac98dbb04d90495aa4~mv2.png/v1/fill/w_1202,h_304,al_c,q_90,enc_auto/935a00_a6f122cf3fdf49ac98dbb04d90495aa4~mv2.png)
+![Anchor test passing](https://cdn.rareskills.io/github-images/dbcd4ef16abd811c-935a00_a6f122cf3fdf49ac98dbb04d90495aa4_mv2.png)
 
 ### Testing if the signer is not the owner — attack case
 Using a different keypair that is not the owner to call the initialize function and sign the transaction will throw an error since the function call is restricted to only the owner:
@@ -245,7 +245,7 @@ describe("day14", () => {
 });
 ```
 Here we generated a random keypair and used it to sign the transaction. Let's run test again:
-![anchor test fail due to wrong signer](https://static.wixstatic.com/media/935a00_b2f1fa2f9e5049998817b69db9025b42~mv2.png/v1/fill/w_1210,h_342,al_c,q_90,enc_auto/935a00_b2f1fa2f9e5049998817b69db9025b42~mv2.png)
+![anchor test fail due to wrong signer](https://cdn.rareskills.io/github-images/b75f7e18c67a57c2-935a00_b2f1fa2f9e5049998817b69db9025b42_mv2.png)
 As expected, we got an error, since the signer's pubkey is not equal to the owner's pubkey.
 
 ### Modify the owner

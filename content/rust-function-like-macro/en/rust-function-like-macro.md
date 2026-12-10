@@ -1,6 +1,6 @@
 # Rust function-like procedural Macros
 
-![Rust function-like procedural Macros](https://static.wixstatic.com/media/706568_60a26cb76a6b4396b529e8a4837d50fc~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_60a26cb76a6b4396b529e8a4837d50fc~mv2.jpg)
+![Rust function-like procedural Macros](https://cdn.rareskills.io/github-images/c3cb4d64347e81b5-706568_60a26cb76a6b4396b529e8a4837d50fc_mv2.jpg)
 
 This tutorial explains the distinction between functions and function like macros. For example, why does `msg!` have an exclamation point after it? This tutorial will explain this syntax.
 
@@ -101,7 +101,7 @@ The example we have given with `println!` is a function-like macro. Rust has oth
 
 Let's look at a fresh program created by anchor:
 
-![Different kinds of macros](https://static.wixstatic.com/media/935a00_90dbd3b0d418406b8900335888d1516c~mv2.png/v1/fill/w_1480,h_620,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_90dbd3b0d418406b8900335888d1516c~mv2.png)
+![Different kinds of macros](https://cdn.rareskills.io/github-images/05a0045f8ec4ddc8-935a00_90dbd3b0d418406b8900335888d1516c_mv2.png)
 
 We will explain how these work in the following tutorial.
 

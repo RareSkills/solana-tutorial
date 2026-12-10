@@ -23,13 +23,13 @@ In our code to initialize storage, we saw three different "kinds" of accounts:
 
 Here is the code again:
 
-![Account types code snippet](https://static.wixstatic.com/media/706568_f36b7a4b1f4a4c088a92873017cb20ba~mv2.png/v1/fill/w_1142,h_637,al_c,q_90,enc_auto/706568_f36b7a4b1f4a4c088a92873017cb20ba~mv2.png)
+![Account types code snippet](https://cdn.rareskills.io/github-images/da03944ce1195f5c-706568_f36b7a4b1f4a4c088a92873017cb20ba_mv2.png)
 
 And when we read an account balance, we saw a fourth type:
 - `UncheckedAccount`
 
 Here is the code we used:
-![code for unchecked account](https://static.wixstatic.com/media/706568_70999862b3e046069fb16caf2c0a9f74~mv2.png/v1/fill/w_1209,h_348,al_c,lg_1,q_90,enc_auto/706568_70999862b3e046069fb16caf2c0a9f74~mv2.png)
+![code for unchecked account](https://cdn.rareskills.io/github-images/133667458e5dd5ad-706568_70999862b3e046069fb16caf2c0a9f74_mv2.png)
 
 Each of the items we highlighted with the <span style="color:Green">green boxes</span> are imported via the `anchor_lang::prelude::*;` at the top of the files.
 
@@ -119,7 +119,7 @@ describe("account_types", () => {
 
 Here is the output from executing the tests:
 
-![test execution output](https://static.wixstatic.com/media/706568_ed29ef540894498c9da3913dd241351a~mv2.png/v1/fill/w_1480,h_514,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_ed29ef540894498c9da3913dd241351a~mv2.png)
+![test execution output](https://cdn.rareskills.io/github-images/d94385c2b8af67c5-706568_ed29ef540894498c9da3913dd241351a_mv2.png)
 
 If we add an `init` macro to `Account`, then it will try to transfer ownership from the system program to this program. However, the code above does not have an `init` macro.
 
@@ -213,7 +213,7 @@ Transaction executed in slot 14298:
     Program ETnqC8mvPRyUVXyXoph22EQ1GS5sTs1zndkn5eGMYWfs success
 ```
 
-<!-- ![program run output](https://static.wixstatic.com/media/706568_371c2f3187f04177ad78272662d42262~mv2.png/v1/fill/w_1480,h_244,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_371c2f3187f04177ad78272662d42262~mv2.png) -->
+<!-- ![program run output](https://cdn.rareskills.io/github-images/e66a4c90be95931e-706568_371c2f3187f04177ad78272662d42262_mv2.png) -->
 
 We needed to use this account type when we were passing in an arbitrary address, but be very careful how the data is used, because a hacker may be able to craft malicious data in an account then pass that to the Solana program.
 
@@ -286,7 +286,7 @@ Transaction executed in slot 11184:
     Program ETnqC8mvPRyUVXyXoph22EQ1GS5sTs1zndkn5eGMYWfs success
 ```
 
-<!-- ![Signer program output](https://static.wixstatic.com/media/706568_3eb814a8492a4152bcc3088d4d0f57cb~mv2.png/v1/fill/w_1480,h_244,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_3eb814a8492a4152bcc3088d4d0f57cb~mv2.png) -->
+<!-- ![Signer program output](https://cdn.rareskills.io/github-images/d2c5ad5b85808f65-706568_3eb814a8492a4152bcc3088d4d0f57cb_mv2.png) -->
 
 ## Program
 This should be self explanatory. It signals to Anchor the account is an executable one, i.e. a program, and you may issue to it a cross program invocation. The one we have been using is the system program, though later we will use our own programs.

@@ -1,6 +1,6 @@
 # PDA (Program Derived Address) vs Keypair Account in Solana
 
-![Hero image showing PDA (Program Derived Address v.s. Keypair accounts)](https://static.wixstatic.com/media/935a00_1e7a9139d15a4acdb28cc700986b5661~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_1e7a9139d15a4acdb28cc700986b5661~mv2.jpg)
+![Hero image showing PDA (Program Derived Address v.s. Keypair accounts)](https://cdn.rareskills.io/github-images/d532fc6585b7ca47-935a00_1e7a9139d15a4acdb28cc700986b5661_mv2.jpg)
 
 A program derived address (PDA) is an account whose address is derived from the address of the program that created it and the `seeds` passed in to the `init` transaction. Up until this point, we've only used PDAs.
 
@@ -170,7 +170,7 @@ If you could create an account with an arbitrary address, that would be a major 
 
 You should see an error like the following:
 
-![keypair_vs_pda : Error: unknown signer](https://static.wixstatic.com/media/935a00_e47f12b093224e6781f3dc20596c6892~mv2.png/v1/fill/w_1206,h_419,al_c,q_90,enc_auto/935a00_e47f12b093224e6781f3dc20596c6892~mv2.png)
+![keypair_vs_pda : Error: unknown signer](https://cdn.rareskills.io/github-images/3aa7c4490bd4d941-935a00_e47f12b093224e6781f3dc20596c6892_mv2.png)
 
 ## What if we tried to fake the PDA's address?
 
@@ -265,7 +265,7 @@ describe("keypair_vs_pda", () => {
 
 Here is the expected error message:
 
-![keypair_vs_pda : Error: failed to send transaction](https://static.wixstatic.com/media/935a00_48b1cac1d51e4bbb95f29d305b1e6344~mv2.png/v1/fill/w_1480,h_328,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_48b1cac1d51e4bbb95f29d305b1e6344~mv2.png)
+![keypair_vs_pda : Error: failed to send transaction](https://cdn.rareskills.io/github-images/b5f2d3fe39310953-935a00_48b1cac1d51e4bbb95f29d305b1e6344_mv2.png)
 
 Even though we hold the private keys to this account, we cannot "spend SOL" from the account as it is now owned by the program.
 
@@ -321,7 +321,7 @@ describe("keypair_vs_pda", () => {
 
 The screenshot below shows the expected result:
 
-![keypair_vs_pda : 1 passing](https://static.wixstatic.com/media/935a00_210bf2a0dc0d49e48fc9d07c4b04b4f2~mv2.png/v1/fill/w_1480,h_380,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_210bf2a0dc0d49e48fc9d07c4b04b4f2~mv2.png)
+![keypair_vs_pda : 1 passing](https://cdn.rareskills.io/github-images/3aa02370e6f81922-935a00_210bf2a0dc0d49e48fc9d07c4b04b4f2_mv2.png)
 
 After initialization, the owner of the keypair account changed from `111...111` to the deployed program. We have not yet covered the significance of account ownership or the system program (the address of all ones) in depth in our [Solana tutorials](https://rareskills.io/solana-tutorial) just yet. However, this should give you an idea of what "initialization" is doing and why the owner of the private key can no longer transfer SOL out of the account.
 

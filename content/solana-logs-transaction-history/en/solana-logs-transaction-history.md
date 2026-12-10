@@ -1,6 +1,6 @@
 # Solana logs, "events," and transaction history
 
-![Solana logs, "events," and transaction history](https://static.wixstatic.com/media/935a00_5dfc6f5062894ef7be199e2084106222~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5dfc6f5062894ef7be199e2084106222~mv2.jpg)
+![Solana logs, "events," and transaction history](https://cdn.rareskills.io/github-images/a413f0db0d316497-935a00_5dfc6f5062894ef7be199e2084106222_mv2.jpg)
 
 Solana programs can emit events similar to how [Ethereum emits events](https://rareskills.io/post/ethereum-events), though there are some differences we will discuss.
 
@@ -40,7 +40,7 @@ pub struct MySecondEvent {
 }
 ```
 Events become part of the [Solana program's IDL](https://rareskills.io/post/anchor-idl), similar to how events are part of a Solidity smart contract's ABI. Below we screenshot the IDL of the program above while highlighting the relevant part:
-![Event definition in Solana IDL](https://static.wixstatic.com/media/935a00_3b8137e010d540178284188e9925d7ad~mv2.png/v1/fill/w_700,h_968,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_3b8137e010d540178284188e9925d7ad~mv2.png)
+![Event definition in Solana IDL](https://cdn.rareskills.io/github-images/ebfac8361754482c-935a00_3b8137e010d540178284188e9925d7ad_mv2.png)
 
 There is no such thing as "indexed" or "non-indexed" information in Solana like there is in Ethereum (even though there is an "index" field in the screenshot above, it has no use).
 
@@ -78,7 +78,7 @@ describe("emit", () => {
 ```
 
 It is not possible to scan for past logs like it is in Ethereum, they must be watched for while the transaction is happening.
-![Solana event log from test](https://static.wixstatic.com/media/935a00_4093b5180b5a4e179c46151e54df8819~mv2.png/v1/fill/w_700,h_266,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_4093b5180b5a4e179c46151e54df8819~mv2.png)
+![Solana event log from test](https://cdn.rareskills.io/github-images/4ec417201e2ffd72-935a00_4093b5180b5a4e179c46151e54df8819_mv2.png)
 
 ## How logs work under the hood
 In the EVM, logs are emitted by running the `log0`, `log1`, `log2` etc opcode. In Solana, logs are run by calling the system call `sol_log_data`. As an argument, it is simply a sequence of bytes:
@@ -100,7 +100,7 @@ pub fn sol_log_data(data: &[&[u8]]) {
 }
 ```
 
-<!-- ![sol_log_data](https://static.wixstatic.com/media/935a00_1708759ffbba49618878a420e50554b5~mv2.png/v1/fill/w_1480,h_400,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_1708759ffbba49618878a420e50554b5~mv2.png) -->
+<!-- ![sol_log_data](https://cdn.rareskills.io/github-images/81f6ce02ee17747d-935a00_1708759ffbba49618878a420e50554b5_mv2.png) -->
 The "struct" structure we are using to create an event is an abstraction on the byte sequence. Behind the scenes, Anchor turns the struct into a byte sequence to pass to this function. The Solana system call only takes a byte sequence, not a struct.
 
 ## Solana logs are not for historical querying

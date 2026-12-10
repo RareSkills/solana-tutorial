@@ -1,6 +1,6 @@
 # Deleting and Closing Accounts and Programs in Solana
 
-![Hero image showing Close accounts and programs](https://static.wixstatic.com/media/935a00_74aadefdf66141ac8156b6fb8a78cbfd~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_74aadefdf66141ac8156b6fb8a78cbfd~mv2.jpg)
+![Hero image showing Close accounts and programs](https://cdn.rareskills.io/github-images/79c9fec0267deaab-935a00_74aadefdf66141ac8156b6fb8a78cbfd_mv2.jpg)
 
 In the Anchor framework for Solana, `close` is the opposite of `init` ([initializing an account in Anchor](https://rareskills.io/post/solana-initialize-account)) — it reduces the lamport balance to zero, sending the lamports to a target address, and changes the owner of the account to be the system program.
 
@@ -91,7 +91,7 @@ If you call `initialize` after closing an account, it will be initialized again.
 ## What does close do under the hood?
 If we look at the [source code for the close command](https://github.com/coral-xyz/anchor/blob/v0.29.0/lang/src/common.rs) in Anchor, we can see it doing the operations we described above:
 
-![Close : lamports](https://static.wixstatic.com/media/935a00_dfd66357bad44b758fce6240bebae673~mv2.png/v1/fill/w_1480,h_708,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_dfd66357bad44b758fce6240bebae673~mv2.png)
+![Close : lamports](https://cdn.rareskills.io/github-images/77e737a3253c28ef-935a00_dfd66357bad44b758fce6240bebae673_mv2.png)
 
 ## Many Anchorlang examples are outdated
 In version 0.25 of Anchor, the close sequence was different.
@@ -105,7 +105,7 @@ However, instead of erasing the data and transferring it to the system program, 
 pub const CLOSED_ACCOUNT_DISCRIMINATOR: [u8; 8] = [255, 255, 255, 255, 255, 255, 255, 255];
 ```
 
-<!-- ![pub const CLOSED_ACCOUNT_DISCRIMINATOR](https://static.wixstatic.com/media/935a00_24b182dead824479901e064b4ae16dda~mv2.png/v1/fill/w_1480,h_84,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_24b182dead824479901e064b4ae16dda~mv2.png) -->
+<!-- ![pub const CLOSED_ACCOUNT_DISCRIMINATOR](https://cdn.rareskills.io/github-images/02944cfe4b487b88-935a00_24b182dead824479901e064b4ae16dda_mv2.png) -->
 
 Eventually, the runtime would erase the account because it had zero lamports.
 
@@ -136,7 +136,7 @@ solana program close <address> --bypass warning
 
 The warning is that once a program is closed, a program with the same address cannot be recreated. Here is a sequence of shell commands illustrating closing an account:
 
-![solona program close](https://static.wixstatic.com/media/935a00_6656a12dd8ab418eb568038dc955fbeb~mv2.png/v1/fill/w_1480,h_470,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_6656a12dd8ab418eb568038dc955fbeb~mv2.png)
+![solona program close](https://cdn.rareskills.io/github-images/d0b86685dd227961-935a00_6656a12dd8ab418eb568038dc955fbeb_mv2.png)
 
 Here is the sequence of commands in the screenshot above:
 1. First we deploy the program
