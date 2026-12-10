@@ -1,6 +1,6 @@
 # Reading an account balance in Anchor: address(account).balance in Solana
 
-![Solona and Anchor get account balance](https://static.wixstatic.com/media/935a00_8742c65f9a7a48e3b6db4aa916303cd0~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_8742c65f9a7a48e3b6db4aa916303cd0~mv2.jpg)
+![Solona and Anchor get account balance](https://cdn.rareskills.io/github-images/360e16b803307d95-935a00_8742c65f9a7a48e3b6db4aa916303cd0_mv2.jpg)
 
 ## Reading an account balance in Anchor Rust
 To read the Solana balance of an address inside a Solana program, use the following code:

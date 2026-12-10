@@ -1,6 +1,6 @@
 # Modifying accounts using different signers
 
-![Hero image showing Anchor Signer: Modifying accounts with different signers](https://static.wixstatic.com/media/935a00_8a5622df6d344ca3bd3d548454a703fe~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_8a5622df6d344ca3bd3d548454a703fe~mv2.jpg)
+![Hero image showing Anchor Signer: Modifying accounts with different signers](https://cdn.rareskills.io/github-images/c1f5d9307247b51b-935a00_8a5622df6d344ca3bd3d548454a703fe_mv2.jpg)
 
 In our [Solana tutorials](https://rareskills.io/solana-tutorial) thus far, we've only had one account initialize and write to the account.
 
@@ -102,7 +102,7 @@ It is not required that the key `signer` be called `signer`.
 ## Why does Anchor require specifying the Signer and the publicKey?
 At first it might seem redundant that we are specifying the signer twice, but let's take a closer look:
 
-![A public key is passed here](https://static.wixstatic.com/media/935a00_e6738de42e754598bdc0b91d6b161675~mv2.png/v1/fill/w_1480,h_1372,al_c,q_95,usm_0.66_1.00_0.01,enc_auto/935a00_e6738de42e754598bdc0b91d6b161675~mv2.png)
+![A public key is passed here](https://cdn.rareskills.io/github-images/4cf322cbe7f473c8-935a00_e6738de42e754598bdc0b91d6b161675_mv2.png)
 
 In the <span style="color:red">red box</span>, we see the `fren` field specified to be a Signer account. **The `Signer` type means Anchor will look at the signature of the transaction and make sure the signature matches the address passed here.**
 
@@ -115,19 +115,19 @@ The `unknown signer` error occurs when the signer of the transaction does not ma
 
 Suppose we modify the test to remove the `.signers([newKeypair])` spec. Anchor will use the default signer instead, and the default signer will not match the `publicKey` of our `newKeypair` wallet:
 
-![Removing .signers([newKeypair])](https://static.wixstatic.com/media/935a00_2b7cffddcb2a490aaea4396ee71a47a1~mv2.png/v1/fill/w_1480,h_334,al_c,lg_1,q_90,enc_auto/935a00_2b7cffddcb2a490aaea4396ee71a47a1~mv2.png)
+![Removing .signers([newKeypair])](https://cdn.rareskills.io/github-images/7a9de1da08931380-935a00_2b7cffddcb2a490aaea4396ee71a47a1_mv2.png)
 
 We will get the following error:
 
-![Error: Signature verification fail](https://static.wixstatic.com/media/935a00_e65c13cd81be466dbb8abed42a18c3f4~mv2.png/v1/fill/w_1480,h_294,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_e65c13cd81be466dbb8abed42a18c3f4~mv2.png)
+![Error: Signature verification fail](https://cdn.rareskills.io/github-images/3785a3a8f81e41cf-935a00_e65c13cd81be466dbb8abed42a18c3f4_mv2.png)
 
 Similarly, if we don't pass in the `publicKey` explicitly, Anchor will silently use the default signer:
 
-![Dont pass publicKey](https://static.wixstatic.com/media/935a00_3d3ff1498fb74e98a9d153733f621ade~mv2.png/v1/fill/w_1416,h_341,al_c,lg_1,q_90,enc_auto/935a00_3d3ff1498fb74e98a9d153733f621ade~mv2.png)
+![Dont pass publicKey](https://cdn.rareskills.io/github-images/f7aaa50c3eb0b8bc-935a00_3d3ff1498fb74e98a9d153733f621ade_mv2.png)
 
 And we will get the following `Error: unknown signer`:
 
-![Error: unknown signer](https://static.wixstatic.com/media/935a00_6cffaab9b57f4f40ad296c048769d223~mv2.png/v1/fill/w_1480,h_284,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_6cffaab9b57f4f40ad296c048769d223~mv2.png)
+![Error: unknown signer](https://cdn.rareskills.io/github-images/659b1074779da517-935a00_6cffaab9b57f4f40ad296c048769d223_mv2.png)
 
 Somewhat misleadingly, Anchor isn't saying the signer is unknown because it wasn't specified per se. Anchor is able to figure out that if no signer is specified, then it will use the default signer. If we remove both the `.signers([newKeypair])` code *and* the `fren: newKeypair.publicKey` code, then Anchor will use the default signer for both the public key to check against, and the signature of the signer to verify it matches the public key.
 
@@ -140,9 +140,9 @@ The following code will result in a successful initialization because both the `
 });
 ```
 
-<!-- ![Successful initialize](https://static.wixstatic.com/media/935a00_f4422a244375428b8b18b9990d7aa1d3~mv2.png/v1/fill/w_866,h_144,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f4422a244375428b8b18b9990d7aa1d3~mv2.png) -->
+<!-- ![Successful initialize](https://cdn.rareskills.io/github-images/ed4821f1eb2feae2-935a00_f4422a244375428b8b18b9990d7aa1d3_mv2.png) -->
 
-![other_write initialized](https://static.wixstatic.com/media/935a00_8c4141658d744bfe980e6063b598eb6d~mv2.png/v1/fill/w_864,h_202,al_c,lg_1,q_85,enc_auto/935a00_8c4141658d744bfe980e6063b598eb6d~mv2.png)
+![other_write initialized](https://cdn.rareskills.io/github-images/1d0e9c370d77f014-935a00_8c4141658d744bfe980e6063b598eb6d_mv2.png)
 
 ## Bob can write to an account Alice initialized
 Below we show an Anchor program with functions to initialize an account and write to it.
@@ -416,7 +416,7 @@ An alternative to writing `require!(ctx.accounts.from.authority == ctx.accounts.
 ## Anchor `has_one` constraint
 The `has_one` constraint assumes that there is "shared key" between `#[derive(Accounts)]` and `#[account]` and checks that both of those keys have the same value. The best way to demonstrate this is with a picture:
 
-![pup struct TransferPoints](https://static.wixstatic.com/media/935a00_bfee9678192b41db9831e3adc6016eb2~mv2.png/v1/fill/w_664,h_612,al_c,q_90,enc_auto/935a00_bfee9678192b41db9831e3adc6016eb2~mv2.png)
+![pup struct TransferPoints](https://cdn.rareskills.io/github-images/fe45b21368486502-935a00_bfee9678192b41db9831e3adc6016eb2_mv2.png)
 
 Behind the scenes, Anchor will block the transaction if the `authority` account passed as part of the transaction (as the `Signer`) is not equal to the `authority` stored in the account.
 

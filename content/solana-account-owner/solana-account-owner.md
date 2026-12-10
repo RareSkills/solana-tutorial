@@ -1,6 +1,6 @@
 # Understanding Account Ownership in Solana: Transferring SOL out of a PDA
 
-![Hero image showing Solona account ownership](https://static.wixstatic.com/media/935a00_46458c8f748f4697835ec9db35ab9657~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_46458c8f748f4697835ec9db35ab9657~mv2.jpg)
+![Hero image showing Solona account ownership](https://cdn.rareskills.io/github-images/1247c353a51914cc-935a00_46458c8f748f4697835ec9db35ab9657_mv2.jpg)
 
 The owner of an account in Solana is able to reduce the SOL balance, write data to the account, and change the owner.
 
@@ -15,7 +15,7 @@ We now examine the implications of these facts.
 ## The system program owns keypair accounts
 To illustrate this, let's look at our Solana wallet address using the Solana CLI and inspect its metadata:
 
-![Solona metadata : owner](https://static.wixstatic.com/media/935a00_18047d3cc76b443f8ed1db16968ed951~mv2.png/v1/fill/w_812,h_224,al_c,lg_1,q_85,enc_auto/935a00_18047d3cc76b443f8ed1db16968ed951~mv2.png)
+![Solona metadata : owner](https://cdn.rareskills.io/github-images/6a9fe94b1ccacde5-935a00_18047d3cc76b443f8ed1db16968ed951_mv2.png)
 
 Observe that the owner is not our address, but rather an account with address `111...111`. This is the system program, the same system program that moves SOL around as we saw in earlier tutorials.
 
@@ -156,7 +156,7 @@ The tests work as follows:
 
 The test result screenshot is below:
 
-![test result : Is initialized](https://static.wixstatic.com/media/935a00_55cd8f204aa64cf2a105fc745f5a18fa~mv2.png/v1/fill/w_1259,h_267,al_c,lg_1,q_85,enc_auto/935a00_55cd8f204aa64cf2a105fc745f5a18fa~mv2.png)
+![test result : Is initialized](https://cdn.rareskills.io/github-images/f4b99ae86531caad-935a00_55cd8f204aa64cf2a105fc745f5a18fa_mv2.png)
 
 This is how the program is able to write data to accounts: it owns them. During initialization, the program takes ownership over the account.
 
@@ -165,7 +165,7 @@ This is how the program is able to write data to accounts: it owns them. During 
 ## The BPFLoaderUpgradeable owns programs
 Let's use the Solana CLI to determine the owner of our program:
 
-![Solona metadata : Owner: the BPFLoaderUpgradable](https://static.wixstatic.com/media/935a00_396ec64ed6bf429fb84fd1252b62cdb6~mv2.png/v1/fill/w_1397,h_349,al_c,lg_1,q_90,enc_auto/935a00_396ec64ed6bf429fb84fd1252b62cdb6~mv2.png)
+![Solona metadata : Owner: the BPFLoaderUpgradable](https://cdn.rareskills.io/github-images/2d10d9a399c374f0-935a00_396ec64ed6bf429fb84fd1252b62cdb6_mv2.png)
 
 The wallet that deployed the program is not the owner of it. The reason Solana programs are able to be upgraded by the deploying wallet is because the BPFLoaderUpgradeable is able to write new bytecode to the program, and it will only accept new bytecode from a predesignated address: the address that originally deployed the program.
 
@@ -185,7 +185,7 @@ When we deploy (or upgrade) a program, we are actually making a call to the BPFL
 Transaction executed in slot 34:
 ```
 
-<!-- ![logs : the BPFLoaderUpgradable](https://static.wixstatic.com/media/935a00_b29171cb29a34ae49c47c92571e49af9~mv2.png/v1/fill/w_1395,h_281,al_c,lg_1,q_90,enc_auto/935a00_b29171cb29a34ae49c47c92571e49af9~mv2.png) -->
+<!-- ![logs : the BPFLoaderUpgradable](https://cdn.rareskills.io/github-images/3c872ebaec2fff75-935a00_b29171cb29a34ae49c47c92571e49af9_mv2.png) -->
 
 ## Programs can transfer ownership of owned accounts
 This is a feature you will probably not use very often, but here is the code to do it.

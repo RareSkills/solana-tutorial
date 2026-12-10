@@ -1,6 +1,6 @@
 # Solana Hello World (Installation and Troubleshooting)
 
-![Solana Hello World](https://static.wixstatic.com/media/935a00_8b1bf6c7a2ec4a7a991c2334a103577c~mv2.jpg/v1/fill/w_1812,h_1360,fp_0.50_0.50,q_90,enc_auto/935a00_8b1bf6c7a2ec4a7a991c2334a103577c~mv2.jpg)
+![Solana Hello World](https://cdn.rareskills.io/github-images/1e61988078b79476-935a00_8b1bf6c7a2ec4a7a991c2334a103577c_mv2.jpg)
 
 This is a Solana hello world tutorial. We will walk you through the steps to install Solana and troubleshoot issues that may arise.
 
@@ -92,7 +92,7 @@ The command above runs the test for our program. If you have not already created
 
 The expected output is as follows:
 
-![Successful test run](https://static.wixstatic.com/media/935a00_2a7ef8344f2f4b44a49d7cbeb25838ab~mv2.png/v1/fill/w_1480,h_280,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_2a7ef8344f2f4b44a49d7cbeb25838ab~mv2.png)
+![Successful test run](https://cdn.rareskills.io/github-images/4113e65be1caa01a-935a00_2a7ef8344f2f4b44a49d7cbeb25838ab_mv2.png)
 
 ## Hello World
 Now let's make our program output "Hello, world!". Add the following line marked with `****NEW LINE HERE****` to `programs/day_1/src/lib.rs`.
@@ -136,7 +136,7 @@ ls .anchor/program-logs/
 
 ### Open that file to see the logged "Hello world"
 
-![Program log "Hello world"](https://static.wixstatic.com/media/935a00_c67a788b24174d8a9d28c7ac8ce5ee36~mv2.png/v1/fill/w_740,h_145,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c67a788b24174d8a9d28c7ac8ce5ee36~mv2.png)
+![Program log "Hello world"](https://cdn.rareskills.io/github-images/f5bb72c75f786927-935a00_c67a788b24174d8a9d28c7ac8ce5ee36_mv2.png)
 
 ## Realtime Solana logs
 Alternatively, you can view the logs as they happen by opening a third shell and running:
@@ -162,7 +162,7 @@ There is nothing special about the name initialize in this context, and so we ca
 **Exercise**: *Try renaming `initialize` in `programs/day_1/src/lib.rs` and `initialize` in `tests/day_1.ts` to become `initialize2` and run the test again. See the change marked in the <span style="color:orange">orange circles</span> below.*
 
 
-![Renaming excersise](https://static.wixstatic.com/media/935a00_cd564f43dbd94c15b15249e9083fa91b~mv2.png/v1/fill/w_740,h_201,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_cd564f43dbd94c15b15249e9083fa91b~mv2.png)
+![Renaming excersise](https://cdn.rareskills.io/github-images/cf632e952c18b853-935a00_cd564f43dbd94c15b15249e9083fa91b_mv2.png)
 
 ### Why do we run the test with --skip-local-validator?
 When the tests run against a node, we will be able to query the node for state changes. If you are not able to get the node to run, it is okay to run `anchor test` without the `--skip-local-validator` flag. However, you will have a harder time developing and testing, so we recommend getting the local validator to work.
@@ -190,7 +190,7 @@ cargo update -p solana-program@1.18.0 --precise ver
 
 Check the version of Solana you are running using `solana --version`. Then plug that version into the `ver` above. An example resolution is shown below:
 
-![Check Solana version](https://static.wixstatic.com/media/935a00_c534515dbb7c4362a9ad831b30579ad2~mv2.png/v1/fill/w_740,h_118,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c534515dbb7c4362a9ad831b30579ad2~mv2.png)
+![Check Solana version](https://cdn.rareskills.io/github-images/82aea9f6558c5f48-935a00_c534515dbb7c4362a9ad831b30579ad2_mv2.png)
 
 ### error[E0658]: use of unstable library feature 'build_hasher_simple_hash_one'
 If you get the following error:

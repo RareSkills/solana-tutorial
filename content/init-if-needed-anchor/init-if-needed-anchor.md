@@ -1,6 +1,6 @@
 # Init_if_needed in Anchor and the Reinitialization Attack
 
-![Hero image showing Anchor init_if_needed](https://static.wixstatic.com/media/935a00_da6446a3727044b589537f2fedac8c55~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_da6446a3727044b589537f2fedac8c55~mv2.jpg)
+![Hero image showing Anchor init_if_needed](https://cdn.rareskills.io/github-images/0ace43b7d3e35e73-935a00_da6446a3727044b589537f2fedac8c55_mv2.jpg)
 
 In previous tutorials, we've had to initialize an account in a separate transaction before we can write data to it. We may wish to be able to initialize an account and write data to it in one transaction to simplify things for the user.
 
@@ -77,7 +77,7 @@ describe("init_if_needed", () => {
 
 When we try to build this program with `anchor build`, we will get the following error:
 
-![error: init_if_needed](https://static.wixstatic.com/media/935a00_c444fda7ad5a4771ac4444d8993eb1f7~mv2.png/v1/fill/w_1480,h_216,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c444fda7ad5a4771ac4444d8993eb1f7~mv2.png)
+![error: init_if_needed](https://cdn.rareskills.io/github-images/44598f56593d07ef-935a00_c444fda7ad5a4771ac4444d8993eb1f7_mv2.png)
 
 To make the error `init_if_needed requires that anchor-lang be imported with the init-if-needed cargo feature enabled` go away, we can open the `Cargo.toml` file in `programs/<anchor_project_name>` and add the following line:
 
@@ -254,7 +254,7 @@ pub struct User {
 }
 ```
 
-<!-- ![example program: initialization_insecure](https://static.wixstatic.com/media/935a00_ddf79fa835384feeab537745b953b160~mv2.png/v1/fill/w_1480,h_1058,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_ddf79fa835384feeab537745b953b160~mv2.png) -->
+<!-- ![example program: initialization_insecure](https://cdn.rareskills.io/github-images/34184bea9e9d2b37-935a00_ddf79fa835384feeab537745b953b160_mv2.png) -->
 
 The code is directly reading in the account on line 11, then setting the fields. **The program blindly overwrites data whether it is writing for the first time or the second time (or third time).**
 

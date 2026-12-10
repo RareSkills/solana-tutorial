@@ -1,6 +1,6 @@
 # Read account data with Solana web3 js and Anchor
 
-![Read Account Data](https://static.wixstatic.com/media/935a00_90cc4c7788d745c5b1b4a78fffcea8cf~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_90cc4c7788d745c5b1b4a78fffcea8cf~mv2.jpg)
+![Read Account Data](https://cdn.rareskills.io/github-images/eb8925a5e28c5cb2-935a00_90cc4c7788d745c5b1b4a78fffcea8cf_mv2.jpg)
 This tutorial shows how to read account data directly from the Solana web3 Javascript client so that a web app could read it on the frontend.
 
 In the previous tutorial we used `solana account <account address>` to read the data we wrote, but this won't work if we are building a dApp on a website.
@@ -115,7 +115,7 @@ To understand how Anchor is magically converting the Rust struct into a Typescri
 ],
 ```
 
-<!-- ![accounts struct](https://static.wixstatic.com/media/935a00_3b121a3b1adb4f899a82e125607c64c5~mv2.png/v1/fill/w_700,h_578,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_3b121a3b1adb4f899a82e125607c64c5~mv2.png) -->
+<!-- ![accounts struct](https://cdn.rareskills.io/github-images/6b1b3caa1279062f-935a00_3b121a3b1adb4f899a82e125607c64c5_mv2.png) -->
 **This method only works for accounts your program or client initialized or created and have the IDL for, it will not work for an arbitrary account.**
 
 That is, if you pick a random account on Solana and use the code above, the deserialization will almost certainly fail. Later in this article we will read the account in a more "raw" manner.
@@ -236,7 +236,7 @@ describe("read", () => {
 ```
 
 The expected output is as follows:
-![output](https://static.wixstatic.com/media/935a00_3fdf24ed318d4767b952aa9ae5bbc925~mv2.png/v1/fill/w_700,h_294,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3fdf24ed318d4767b952aa9ae5bbc925~mv2.png)
+![output](https://cdn.rareskills.io/github-images/12262cea58f3bc84-935a00_3fdf24ed318d4767b952aa9ae5bbc925_mv2.png)
 
 Again, **this only works if the other Solana program was built with Anchor. This is relying on how Anchor serializes structs.**
 
@@ -247,12 +247,12 @@ Unfortunately, the documentation for Solana's Typescript client is very limited 
 
 Your best bet for trying to find the Solana web3 Typescript function you need is to look at the [HTTP JSON RPC Methods](https://docs.solana.com/api/http) and look for one that seems promising. In our case, `getAccountInfo` looks promising (<span style="color:#008aff">blue arrow</span>).
 
-![Solana JSON RPC HTTP Methods](https://static.wixstatic.com/media/935a00_d93044e34e724b31b7998bc55176a053~mv2.png/v1/fill/w_1480,h_838,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_d93044e34e724b31b7998bc55176a053~mv2.png)
+![Solana JSON RPC HTTP Methods](https://cdn.rareskills.io/github-images/bdd49a1747c2dd3b-935a00_d93044e34e724b31b7998bc55176a053_mv2.png)
 
 Next we want to try to find that method in Solana web3 js. Preferably, you should use an IDE with autocompletion so you can fiddle around until you find that function as the following video demonstrates:
 <video src="https://video.wixstatic.com/video/935a00_06ca67880d9f4b1b8415cd580faf0ea6/480p/mp4/file.mp4" preload="auto" controls="" data-hook="reactPlayerFile" style="width: 100%; height: 100%;" type="video/mp4"></video>
 Below we show the expected output of running the test again:
-![Expected output logs](https://static.wixstatic.com/media/935a00_7c3968c4f5cd4968849e1d30b5d24263~mv2.png/v1/fill/w_1480,h_586,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7c3968c4f5cd4968849e1d30b5d24263~mv2.png)
+![Expected output logs](https://cdn.rareskills.io/github-images/6b4b79082dac905d-935a00_7c3968c4f5cd4968849e1d30b5d24263_mv2.png)
 
 The <span style="color:Green">green box</span> around the hex `aa` byte shows we have successfully retrieved the decimal `170` value we stored in the `set()` function.
 

@@ -1,6 +1,6 @@
 # Basic Rust for Solidity Developers
 
-![Hero image showing Rust : the easy parts](https://static.wixstatic.com/media/935a00_f5ff83c14f7a4ff6a5e22d2ff73bc4e7~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f5ff83c14f7a4ff6a5e22d2ff73bc4e7~mv2.jpg)
+![Hero image showing Rust : the easy parts](https://cdn.rareskills.io/github-images/9e5e0b0b7ef37a9e-935a00_f5ff83c14f7a4ff6a5e22d2ff73bc4e7_mv2.jpg)
 
 This tutorial goes over the most commonly used syntax in Solidity and demonstrates the equivalent in Rust.
 
@@ -68,7 +68,7 @@ Transaction executed in slot 77791:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for test suit](https://static.wixstatic.com/media/935a00_352cf38336e741569ec749be92ea8970~mv2.png/v1/fill/w_1322,h_284,al_c,q_90,enc_auto/935a00_352cf38336e741569ec749be92ea8970~mv2.png) -->
+<!-- ![Screenshot for test suit](https://cdn.rareskills.io/github-images/6b70525995697088-935a00_352cf38336e741569ec749be92ea8970_mv2.png) -->
 
 ### Ternary operator
 
@@ -108,7 +108,7 @@ Transaction executed in slot 102358:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for Ternary Operator](https://static.wixstatic.com/media/935a00_c089b9aaebc54a5e93b398f1f34ae4cb~mv2.png/v1/fill/w_1328,h_284,al_c,q_90,enc_auto/935a00_c089b9aaebc54a5e93b398f1f34ae4cb~mv2.png) -->
+<!-- ![Screenshot for Ternary Operator](https://cdn.rareskills.io/github-images/50f258baed4145d4-935a00_c089b9aaebc54a5e93b398f1f34ae4cb_mv2.png) -->
 
 Rust has one more powerful control flow construct called [**match**](https://doc.rust-lang.org/book/ch06-02-match.html). Let’s see an example of using match below:
 
@@ -205,7 +205,7 @@ Transaction executed in slot 126442:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for Loop](https://static.wixstatic.com/media/935a00_5d9b55d26fa54d65b36a721256eb6d8f~mv2.png/v1/fill/w_1330,h_395,al_c,q_90,enc_auto/935a00_5d9b55d26fa54d65b36a721256eb6d8f~mv2.png) -->
+<!-- ![Screenshot for Loop](https://cdn.rareskills.io/github-images/3f6ac8685d1cd987-935a00_5d9b55d26fa54d65b36a721256eb6d8f_mv2.png) -->
 
 ## Arrays and Vectors
 
@@ -277,7 +277,7 @@ Transaction executed in slot 195373:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for Loop](https://static.wixstatic.com/media/935a00_caa278163121499cb37eaf83ab946f03~mv2.png/v1/fill/w_1326,h_296,al_c,q_90,enc_auto/935a00_caa278163121499cb37eaf83ab946f03~mv2.png) -->
+<!-- ![Screenshot for Loop](https://cdn.rareskills.io/github-images/68757ee36a766a0f-935a00_caa278163121499cb37eaf83ab946f03_mv2.png) -->
 
 ## Mappings
 Unlike Solidity, Solana lacks a built-in mapping data structure. However, we can replicate the key-value mappings functionality in Solana by utilizing the [HashMap](https://doc.rust-lang.org/std/collections/struct.HashMap.html) type from the Rust standard library. **Unlike EVM chains, the map we are demonstrating here is in memory, not storage. EVM chains do not have in-memory hash maps**. We will demonstrate mappings in storage for Solana later.
@@ -336,7 +336,7 @@ Transaction executed in slot 216142:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for Loop](https://static.wixstatic.com/media/935a00_16d2a849c1364c6d94182e48d22a3f36~mv2.png/v1/fill/w_1242,h_314,al_c,q_90,enc_auto/935a00_16d2a849c1364c6d94182e48d22a3f36~mv2.pn) -->
+<!-- ![Screenshot for Loop](https://cdn.rareskills.io/github-images/d2032644032d1900-935a00_16d2a849c1364c6d94182e48d22a3f36_mv2.pn) -->
 
 ## Structs
 In Solidity and Solana, structs are used to define custom data structures that can hold multiple fields. Let’s see a struct example in both Solidity and Solana.
@@ -406,7 +406,7 @@ Transaction executed in slot 324406:
     Program 53hgft52DHUKMPHGu1kusuwxFGk2T8qngwSw2SyGRNrX success
 ```
 
-<!-- ![Screenshot for Loop](https://static.wixstatic.com/media/935a00_98c76b05ce414702b110ebdb09aa42e3~mv2.png/v1/fill/w_1244,h_338,al_c,q_90,enc_auto/935a00_98c76b05ce414702b110ebdb09aa42e3~mv2.png) -->
+<!-- ![Screenshot for Loop](https://cdn.rareskills.io/github-images/d9c6e68bd1499f88-935a00_98c76b05ce414702b110ebdb09aa42e3_mv2.png) -->
 
 In the provided code snippet, the Solidity implementation stores the instance of a struct in storage, whereas in the Solana implementation, everything happened in the initialize function and nothing was stored on-chain. Storage will be discussed in a later tutorial.
 

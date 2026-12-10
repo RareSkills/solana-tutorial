@@ -1,6 +1,6 @@
 # Function modifiers (view, pure, payable) and fallback functions in Solana: why they don't exist
 
-![Hero image showing view, pure, payable, fallback, and receive in Solona](https://static.wixstatic.com/media/935a00_ef441e08a8eb49a8876f000a4d2dff1a~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_ef441e08a8eb49a8876f000a4d2dff1a~mv2.jpg)
+![Hero image showing view, pure, payable, fallback, and receive in Solona](https://cdn.rareskills.io/github-images/43a397c1ea7b60a2-935a00_ef441e08a8eb49a8876f000a4d2dff1a_mv2.jpg)
 
 ## Solana does not have fallback or receive functions
 

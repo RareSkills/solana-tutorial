@@ -1,6 +1,6 @@
 # Introduction to Solana Compute Units and Transaction Fees
 
-![Solana Compute Units](https://static.wixstatic.com/media/935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0~mv2.jpeg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0~mv2.jpeg)
+![Solana Compute Units](https://cdn.rareskills.io/github-images/c0f5d48405c3ecf8-935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0_mv2.jpeg)
 
 In Ethereum, the price of a transaction is computed as $\text{gasUsed} \times \text{gasPrice}$. This tells us how much Ether will be spent to include the transaction on the blockchain. Before a transaction is sent, a gasLimit is specified and paid upfront. If the transaction runs out of gas, it reverts.
 

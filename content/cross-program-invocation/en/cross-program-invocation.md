@@ -165,7 +165,7 @@ pub struct AliceOp<'info> {
 ```
 If we compare `ask_bob_to_add` to the code snippet at the top of this article where we showed how to transfer SOL, we see a lot of similarities.
 
-![Cross Program Invocation](https://static.wixstatic.com/media/706568_107fea85400047e19d4653970968b609~mv2.jpeg/v1/fill/w_1480,h_540,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_107fea85400047e19d4653970968b609~mv2.jpeg)
+![Cross Program Invocation](https://cdn.rareskills.io/github-images/515b23cfe04b127d-706568_107fea85400047e19d4653970968b609_mv2.jpeg)
 
 To make a CPI, the following are required:
 - A reference to the target program (as an `AccountInfo`) (<span style="color: red">red box</span>)

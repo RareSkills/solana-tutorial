@@ -46,7 +46,7 @@ describe("data-holder", () => {
 
 **The test will print out the address of the PDA, we will refer to this address shortly:**
 
-![PDA output](https://static.wixstatic.com/media/706568_78de30cddc5c48cf851a6c6e3deb73f4~mv2.png/v1/fill/w_1480,h_106,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_78de30cddc5c48cf851a6c6e3deb73f4~mv2.png)
+![PDA output](https://cdn.rareskills.io/github-images/3e3477f9a531a5a8-706568_78de30cddc5c48cf851a6c6e3deb73f4_mv2.png)
 
 ## Reader
 For the `data_reader` to read another account, that public key of that account needs to be passed as part of the transaction via the `Context` struct. This is no different from passing any other kind of account.
@@ -73,7 +73,7 @@ let data_struct: Storage =
 
 The `data_slice` is the raw bytes of the data in the account. If you run `solana account` `<pda address>` (using the PDA address generated when we deployed `data_holder`) you can see the data there, including the number 9 we stored in the <span style="color: red">red</span> box:
 
-![terminal output of solana \<pda address\> including number 9](https://static.wixstatic.com/media/706568_77a38c0aa64845f5bc3e4ae32f1a6ca3~mv2.png/v1/fill/w_1480,h_608,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_77a38c0aa64845f5bc3e4ae32f1a6ca3~mv2.png)
+![terminal output of solana \<pda address\> including number 9](https://cdn.rareskills.io/github-images/68c367eaa848e5b5-706568_77a38c0aa64845f5bc3e4ae32f1a6ca3_mv2.png)
 
 The first 8 bytes in the <span style="color: #c1c146">yellow</span> box are the account discriminator, which we will describe later.
 
@@ -184,12 +184,12 @@ To test out reading another accounts' data:
     
 The following should be visible in the Solana logs:
 
-![Program log : The value of x is: 9](https://static.wixstatic.com/media/706568_11a4451dda4a4e1198bd3d4fe2187f4a~mv2.png/v1/fill/w_1480,h_220,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_11a4451dda4a4e1198bd3d4fe2187f4a~mv2.png)
+![Program log : The value of x is: 9](https://cdn.rareskills.io/github-images/d8dcd521415c83b9-706568_11a4451dda4a4e1198bd3d4fe2187f4a_mv2.png)
     
 ### What happens if we don't give the structs the same name?
 If you change the `Storage` struct in `data_reader` to a name other than `Storage`, say `Storage2` and try to read the account, the following error will occur:
 
-![Error: AnchorError caused by account: Storage2](https://static.wixstatic.com/media/706568_ef3a6822311d4958bdbd08d6866a05db~mv2.png/v1/fill/w_1480,h_508,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_ef3a6822311d4958bdbd08d6866a05db~mv2.png)
+![Error: AnchorError caused by account: Storage2](https://cdn.rareskills.io/github-images/f4fe0f85aec6ab24-706568_ef3a6822311d4958bdbd08d6866a05db_mv2.png)
 
 The account discriminator computed by Anchor is the the first eight bytes of the sha256 of the struct name. **The account discriminator does not depend on the variables in the struct**.
 
@@ -225,7 +225,7 @@ Program log: Instruction: ReadOtherData
 Program log: The value of y is: 9
 ```
     
-<!-- ![The value of y is: 9](https://static.wixstatic.com/media/706568_592017189d1344ffad907e2f27d38b2c~mv2.png/v1/fill/w_1480,h_144,al_c,lg_1,q_85,enc_auto/706568_592017189d1344ffad907e2f27d38b2c~mv2.png) -->
+<!-- ![The value of y is: 9](https://cdn.rareskills.io/github-images/b42a242a7cb51956-706568_592017189d1344ffad907e2f27d38b2c_mv2.png) -->
     
 ### Case 2: Anchor does not check the data type
 Now let's change data type of `y` in `Storage` in `data_reader` to `u32` even though the original struct is `u64`.
@@ -246,11 +246,11 @@ Program log: Instruction: ReadOtherData
 Program log: The value of y using u32 is: 9
 ```
     
-<!-- ![The value of y using u32 is: 9](https://static.wixstatic.com/media/706568_9dbe0c8099744461bfaa81d91a74c1d5~mv2.png/v1/fill/w_1480,h_132,al_c,lg_1,q_85,enc_auto/706568_9dbe0c8099744461bfaa81d91a74c1d5~mv2.png) -->
+<!-- ![The value of y using u32 is: 9](https://cdn.rareskills.io/github-images/aab7494a82d83e2e-706568_9dbe0c8099744461bfaa81d91a74c1d5_mv2.png) -->
     
 The reason this "succeeded" is because of how the data is laid out:
     
-![terminal output of solana \<pda address\> including number 9](https://static.wixstatic.com/media/706568_714ca0dee0e142ad8a9a076f74145dd1~mv2.png/v1/fill/w_1480,h_608,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/706568_714ca0dee0e142ad8a9a076f74145dd1~mv2.png)
+![terminal output of solana \<pda address\> including number 9](https://cdn.rareskills.io/github-images/e02179aa1048d1b9-706568_714ca0dee0e142ad8a9a076f74145dd1_mv2.png)
 
 The `9` in 7 is available in the first bytes — a `u32` will look for data in the first 4 bytes so it will be able to "see" the `9`.
 
@@ -271,7 +271,7 @@ pub struct Storage {
     
 The struct above requires 16 bytes to store y and z, but an additional 8 bytes are needed to hold the account discriminator, making the account 24 bytes large.
     
-![Error: AnchorError occured. Error Code: AccountDidNotDeserialize](https://static.wixstatic.com/media/706568_2a92b44a77a1427682c2d896efb077df~mv2.png/v1/fill/w_1480,h_162,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_2a92b44a77a1427682c2d896efb077df~mv2.png)
+![Error: AnchorError occured. Error Code: AccountDidNotDeserialize](https://cdn.rareskills.io/github-images/0e3433688c767757-706568_2a92b44a77a1427682c2d896efb077df_mv2.png)
     
 ## Parsing Anchor account data summary
 When reading the data from an external account, Anchor will check if the account discriminator matches and that there is enough data in the account to be deserialized into the struct used as the type for `try_deserialize`:

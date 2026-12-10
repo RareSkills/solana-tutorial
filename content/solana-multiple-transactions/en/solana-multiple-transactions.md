@@ -1,6 +1,6 @@
 # Multicall in Solana: Batching Transactions and Transaction Size Limit
 
-![Hero image showing Solona transaction batch and transaction size limit](https://static.wixstatic.com/media/935a00_5dd3345354a8421d9e478d408eb4bee8~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_5dd3345354a8421d9e478d408eb4bee8~mv2.jpg)
+![Hero image showing Solona transaction batch and transaction size limit](https://cdn.rareskills.io/github-images/9c757b2b5261923c-935a00_5dd3345354a8421d9e478d408eb4bee8_mv2.jpg)
 
 ## Solana has multicall built in
 In Ethereum, we use the multicall pattern if we want to batch multiple transactions together atomically. If one fails, the rest fails.
@@ -176,7 +176,7 @@ describe("batch", () => {
 ```
 When we run the test, then query the local validator for the pda account, we see it doesn't exist. Even though the initialize transaction was first, the set transaction which came after reverted, causing the entire transaction to get cancelled, and thus no account was initialized.
 
-![Error : Initialize will get rolled back because set will fail](https://static.wixstatic.com/media/935a00_4420f56b3323493084beafb6c35ea6ac~mv2.png/v1/fill/w_1480,h_522,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_4420f56b3323493084beafb6c35ea6ac~mv2.png)
+![Error : Initialize will get rolled back because set will fail](https://cdn.rareskills.io/github-images/2d6516f0a4b34288-935a00_4420f56b3323493084beafb6c35ea6ac_mv2.png)
 
 ## "Init if needed" on the frontend
 You can simulate the behavior of `init_if_needed` using frontend code while having a separate `initialize` function. From the user's perspective however, this will all get smoothed out as they don't have to issue multiple transactions when using an account for the first time.
@@ -269,11 +269,11 @@ If we run the test twice against the same local validator instance, we will get 
 
 First test run:
 
-![pass : first test run](https://static.wixstatic.com/media/935a00_852692a28a964e328a655b04c8ebf6cf~mv2.png/v1/fill/w_1379,h_334,al_c,lg_1,q_90,enc_auto/935a00_852692a28a964e328a655b04c8ebf6cf~mv2.png)
+![pass : first test run](https://cdn.rareskills.io/github-images/25f95dda86639559-935a00_852692a28a964e328a655b04c8ebf6cf_mv2.png)
 
 Second test run:
 
-![pass : second test run](https://static.wixstatic.com/media/935a00_24cda760976a4c1b8880b3914318c83e~mv2.png/v1/fill/w_1379,h_334,al_c,lg_1,q_90,enc_auto/935a00_24cda760976a4c1b8880b3914318c83e~mv2.png)
+![pass : second test run](https://cdn.rareskills.io/github-images/20b2987ee2fe2b51-935a00_24cda760976a4c1b8880b3914318c83e_mv2.png)
 
 ## How does Solana deploy programs over 1232 bytes large?
 If you create a new Solana program and `run anchor deploy` (or `anchor test`) you will see in the logs there are numerous transactions to the `BFPLoaderUpgradeable`:
@@ -352,7 +352,7 @@ Transaction executed in slot 65698:
     Program BFPLoaderUpgradeab1e11111111111111111111111 success
 ```
 
-<!-- ![transactions executed in slot](https://static.wixstatic.com/media/935a00_141abab0799c428fa6f76dbd4c3e2e23~mv2.png/v1/fill/w_1064,h_1582,al_c,q_90,enc_auto/935a00_141abab0799c428fa6f76dbd4c3e2e23~mv2.png) -->
+<!-- ![transactions executed in slot](https://cdn.rareskills.io/github-images/c41ab6ab7a36d481-935a00_141abab0799c428fa6f76dbd4c3e2e23_mv2.png) -->
 
 Here, Anchor is splitting up deploying the bytecode into multiple transactions because deploying the entire bytecode at once won't fit in a single transaction. We can see how many transactions it took by directing the logs into the file and counting the number of transactions that happened:
 
@@ -364,7 +364,7 @@ grep "Transaction executed" logs.txt | wc -l
 
 This will roughly match what temporarily appears after the `anchor test` or `anchor deploy` command:
 
-![Result : 193/194 transactions](https://static.wixstatic.com/media/935a00_a9a3a99d6c67406c88349188b82d8711~mv2.png/v1/fill/w_1480,h_218,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_a9a3a99d6c67406c88349188b82d8711~mv2.png)
+![Result : 193/194 transactions](https://cdn.rareskills.io/github-images/3224228ddff9b61d-935a00_a9a3a99d6c67406c88349188b82d8711_mv2.png)
 
 The exact process for how the transactions are batched up are described in [Solana's Documentation: How solana program deploy works](https://solana.com/docs/programs/deploying#how-solana-program-deploy-works).
 
