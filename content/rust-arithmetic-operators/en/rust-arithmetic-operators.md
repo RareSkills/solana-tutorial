@@ -24,7 +24,7 @@ contract Day2 {
 Let's start a new project
 
 ```bash
-anchor init day2
+anchor init day2 --template single --test-template mocha
 cd day2
 anchor build
 anchor keys sync
@@ -133,7 +133,7 @@ When we run the test, we see the new log.
 
 ### Array of numbers
 
-Next we add a function (and test) to illustrate passing an array of numbers. In Rust, a "vector", or `Vec` is what Solidity calls an "array."
+Next, we add a function and a test to show how to pass an array of numbers. The function takes a `Vec<u64>`, a growable list of u64 values, similar to a dynamic array (`uint64[]`) in Solidity.
 
 ```rust
 pub fn initialize(ctx: Context<Initialize>,
@@ -205,11 +205,11 @@ Arithmetic overflow was a common attack vector in Solidity until version 0.8.0 b
 
 ### Method 1: overflow-checks = true in Cargo.toml
 
-If the key `overflow-checks` is set to `true` in the Cargo.toml file, then Rust will add overflow checks at the compiler level. See the screenshot of Cargo.toml next:
+If `overflow-checks` is set to true under [profile.release] in the workspace’s Cargo.toml, Rust adds overflow checks to release builds. Cargo disables these checks by default in release builds, but Anchor 1.2.2 enables them in new projects. See the screenshot of Cargo.toml below.
 
 ![cargo.toml overflow-checks key set to true](https://static.wixstatic.com/media/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png/v1/fill/w_350,h_317,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png)
 
-If the Cargo.toml file is configured in this manner, you don't need to worry about overflow.
+A `u64` can hold values from `0` to `u64::MAX` (`18,446,744,073,709,551,615`). Adding `1` to `u64::MAX` is an example of overflow because the result is above that range. Subtracting `1` from `0` is an example of underflow because the result is below that range. With overflow checks enabled, both operations panic. With checks disabled, the addition wraps around to `0`, and the subtraction wraps around to `u64::MAX`
 
 However, adding overflow checks increases the compute cost of the transaction (we will revisit this shortly). So under some circumstances where compute cost is an issue, you may wish to set `overflow-checks` to `false`. To strategically check for overflows, you can use the Rust `checked_*` operators in Rust.
 
@@ -243,7 +243,7 @@ Should you just leave `overflow-checks = true` in the Cargo.toml file for your A
 
 ## Solana compute units 101
 
-In Ethereum, a transaction runs until it consumes the "gas limit" specified by the transaction. Solana calls "gas" a "compute unit." By default, a transaction is limited to 200,000 compute units. If more than 200,000 compute units are consumed, the transaction reverts.
+In Ethereum, a transaction can use up to the gas limit it specifies. Solana measures execution in compute units (CUs). For legacy and `v0` transactions, each instruction that calls a user-deployed program adds `200,000` CUs to the default transaction limit, which is capped at `1,400,000` CUs. In the newer `v1` format, you set the limit directly in the transaction message. If you leave it unset, it defaults to `0` CUs. In either format, the transaction fails if it exceeds its compute-unit limit.
 
 ### Determining compute costs of a transaction in Solana
 
@@ -259,7 +259,16 @@ With overflow protection enabled in consumes 872 compute units:
 
 ![Solana log with overflow protection enabled](https://static.wixstatic.com/media/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png)
 
-As you can see, just doing a simple math operation takes up almost 1000 units. Since we have 200k units, we can only do a few hundred simple arithmetic operations within the per-transaction gas limit. So, while transactions on Solana are generally cheaper than on Ethereum, we are still limited by a relatively small compute unit cap and would not be able to carry out computationally intensive tasks like fluid dynamic simulations on the Solana chain.
+In the example above, the program consumed `824` of the `200,000` available compute units with overflow protection disabled and `872` with it enabled. Enabling overflow protection added `48` CUs in this run. The log measures the entire program invocation, so it doesn’t tell us how many subtractions would fit within the transaction’s budget.
+
+For a v1 example, we ran a subtraction program on a local validator and set the transaction’s compute-unit limit to 10,000. With overflow protection disabled, the program consumed 1,171 compute units:
+
+
+![v1 Overflow Disabled](./images/v1-overflow-disabled.png)
+With overflow protection enabled, the same program consumed 1,180 compute units:
+
+![v1 Overflow Enabled](./images/v1-overflow-enabled.png)
+Enabling overflow protection cost an additional 9 compute units in this run. In both logs, of 10,000 is the limit we set when we created the v1 transaction.
 
 We'll revisit transaction cost later.
 
