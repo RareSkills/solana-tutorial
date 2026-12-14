@@ -56,7 +56,7 @@ The following code unit tests the program above:
 
 ```javascript
 import * as anchor from "@anchor-lang/core";
-import { Program, AnchorError } from "@coral-xyz/anchor"
+import { Program, AnchorError } from "@anchor-lang/anchor"
 import { Day4 } from "../target/types/day4";
 import { assert } from "chai";
 
