@@ -55,7 +55,7 @@ pub enum MyError {
 The following code unit tests the program above:
 
 ```javascript
-import * as anchor from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
 import { Program, AnchorError } from "@coral-xyz/anchor"
 import { Day4 } from "../target/types/day4";
 import { assert } from "chai";
@@ -204,7 +204,8 @@ The expected result is that "`Will this print?`" will print when you return `Ok(
 
 ## Differences between Solana and Solidity with regards to errors
 
-In Solidity, the require statement halts the execution with the revert op code. Solana does not halt execution but simply returns a different value. This is analogous to how linux returns 0 or 1 on success. If a 0 is returned (equivalent of returning `Ok(())`), everything went smoothly.
+In Solidity, a failed `require` halts the current call with the `REVERT` opcode. Solana has no such opcode. An Anchor instruction handler returns `Ok(())` on success or `Err(...)` on failure. An error fails the entire transaction, and the runtime rolls back the state changes of every instruction in it, including the ones that already succeeded.
+
 
 Therefore, Solana programs should always return something — either an `Ok(())` or an `Error`.
 
