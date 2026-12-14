@@ -4,7 +4,7 @@
 
 In this tutorial we will peek behind the scenes of anchor to see how a Solana program gets deployed.
 
-Let’s look at the test file anchor creates for us when we run `anchor init deploy_tutorial`:
+Let’s look at the test file anchor creates for us when we run `anchor init deploy_tutorial --template single --test-template mocha`:
 
 ```javascript
 describe("deploy_tutorial", () => {
@@ -67,14 +67,14 @@ Let’s do the usual setup. Create a new Anchor project called program-deploy, a
 Instead of running `anchor test`, run the following command in the terminal:
 
 ```bash
-anchor deploy
+anchor program deploy
 ```
 
 ![Screenshot for Anchor test](https://cdn.rareskills.io/github-images/7f3750bf7c3b443c-935a00_fb4d75f1016144a3bc2e2706c27736f0_mv2.png)
 
 In the screenshot of the logs above, we can see the point at which the program was deployed.
 
-Now here’s the interesting part. Run `anchor deploy` again:
+Now here’s the interesting part. Run `anchor program deploy` again:
 
 ![Screenshot-upgraded for Anchor test](https://cdn.rareskills.io/github-images/eae09f55dd253b82-935a00_95bc7ab0a8de400aac1f11e47471b748_mv2.png)
 
@@ -101,8 +101,8 @@ Since anchor by default redeploys the program, let's demonstrate how to run the 
 Alter the test to be the following:
 
 ```javascript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 
 import fs from 'fs'
 let idl = JSON.parse(fs.readFileSync('target/idl/deployed.json', 'utf-8'))
@@ -140,7 +140,7 @@ We see that the initialize instruction was executed, but the program was neither
 
 **Exercise**: To see that the program bytecode actually changed, deploy two contracts that print different `msg!` values. Specifically,
 1. Update the `initialize` function in [lib.rs](https://lib.rs/) to include a `msg!` statement that writes a string to the logs.
-2. `anchor deploy`
+2. `anchor program deploy`
 3. `anchor test --skip-local-validator --skip-deploy`
 4. Check log to see the message logged
 5. Repeat 1 - 4, but change the string in the `msg!`
