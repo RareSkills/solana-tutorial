@@ -6,7 +6,7 @@ This tutorial goes over the most commonly used syntax in Solidity and demonstrat
 
 If you want a high level overview of the differences of [Rust vs Solidity](https://www.rareskills.io/post/solidity-vs-rust) please see the linked tutorial. This tutorial assumes you already know Solidity, so please see our free [Solidity tutorial](https://www.rareskills.io/learn-solidity) if you are unfamiliar with Solidity.
 
-Create a new Solana Anchor project called `tryrust` and set up the environment.
+Create a new Solana Anchor project called `tryrust` by running `anchor init tryrust --template single --test-template mocha --package-manager yarn` and set up the environment.
 
 ## Conditional statements
 We can say there are 2 ways developers can control the flow of execution based on a specific condition in Solidity:
@@ -29,7 +29,7 @@ function ageChecker(uint256 age) public pure returns (string memory) {
 }
 ```
 
-In Solana, add a new function called `age_checker` in lib.rs:
+In Solana, add a new function called `age_checker` in `lib.rs`:
 
 ```rust
 pub fn age_checker(ctx: Context<Initialize>, age: u64) -> Result<()> {
@@ -436,7 +436,7 @@ pub struct Initialize {}
 ```
 
 ## The usize type and casting
-Most of the time we can assume unsigned integers are of type `u64` in Solana, but there is an exception when measuring the length of a list: it will be of type usize. You will need to cast the variable as the following Rust code demonstrate:
+Most of the time we can assume unsigned integers are of type `u64` in Solana, but there is an exception when measuring the length of a list: it will be of type `usize`. You will need to cast the variable as the following Rust code demonstrate:
 
 ```rust
 use anchor_lang::prelude::*;
