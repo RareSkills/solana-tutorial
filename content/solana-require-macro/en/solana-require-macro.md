@@ -15,7 +15,7 @@ In the code above, the transaction will revert if `foobar` is passed a value of 
 
 How do we do this in Solana, or specifically, in the Anchor framework?
 
-Anchor has equivalents for Solidity's custom error and require statements. Their [documentation](https://www.anchor-lang.com/docs/errors) on the subject is quite good, but we will also explain how to halt transactions when the function arguments are not what we want them to be.
+Anchor has equivalents for Solidity's custom error and require statements. Their [documentation](https://www.anchor-lang.com/docs/features/errors) on the subject is quite good, but we will also explain how to halt transactions when the function arguments are not what we want them to be.
 
 The Solana program below has a function `limit_range` which will only accept values 10 to 100 inclusive:
 
@@ -55,8 +55,8 @@ pub enum MyError {
 The following code unit tests the program above:
 
 ```javascript
-import * as anchor from "@coral-xyz/anchor";
-import { Program, AnchorError } from "@coral-xyz/anchor"
+import * as anchor from "@anchor-lang/core";
+import { Program, AnchorError } from "@anchor-lang/core"
 import { Day4 } from "../target/types/day4";
 import { assert } from "chai";
 
@@ -104,7 +104,7 @@ describe("day4", () => {
 pub mod day_4 {
     use super::*;
 
-    pub fn limit_range(ctxThen : Context<LimitRange>, a: u64) -> Result<()> {
+    pub fn limit_range(ctx: Context<LimitRange>, a: u64) -> Result<()> {
         require!(a >= 10, MyError::AisTooSmall);
         require!(a <= 100, MyError::AisTooBig);
         msg!("Result = {}", a);
@@ -114,7 +114,7 @@ pub mod day_4 {
     // NEW FUNCTION
     pub fn func(ctx: Context<LimitRange>) -> Result<()> {
         msg!("Will this print?");
-        return err!(MyError::AlwaysErrors);
+        err!(MyError::AlwaysErrors)
     }
 }
 
@@ -180,12 +180,12 @@ contract DoesNotLog {
 }
 ```
 
-**Exercise**: What happens if you put a `msg!` macro before the return error statements in a Solana program function? What happens if you replace `return err!` with `Ok(())`? Below we have a function that logs something with `msg!` then returns an error. See if the contents of the `msg!` macro get logged.
+**Exercise**: What happens if you put a `msg!` macro before the return error statements in a Solana program function? What happens if you replace the final `err!(...)` expression with `Ok(())`? Below we have a function that logs something with `msg!` then returns an error. See if the contents of the `msg!` macro get logged.
 
 ```rust
 pub fn func(ctx: Context<ReturnError>) -> Result<()> {
     msg!("Will this print?");
-    return err!(Day4Error::AlwaysErrors);
+    err!(Day4Error::AlwaysErrors)
 }
 
 #[derive(Accounts)]
@@ -204,23 +204,24 @@ The expected result is that "`Will this print?`" will print when you return `Ok(
 
 ## Differences between Solana and Solidity with regards to errors
 
-In Solidity, the require statement halts the execution with the revert op code. Solana does not halt execution but simply returns a different value. This is analogous to how linux returns 0 or 1 on success. If a 0 is returned (equivalent of returning `Ok(())`), everything went smoothly.
+In Solidity, a failed `require` halts the current call with the `REVERT` opcode. Solana has no such opcode. An Anchor instruction handler returns `Ok(())` on success or `Err(...)` on failure. An error fails the entire transaction, and the runtime rolls back the state changes of every instruction in it, including the ones that already succeeded.
 
-Therefore, Solana programs should always return something — either an `Ok(())` or an `Error`.
+
+Therefore, Anchor programs should always return something — either an `Ok(())` or an `Error`.
 
 In Anchor, errors are an enum with the `#[error_code]` attribute.
 
-Note how all the functions in Solana have a return type of `Result<()>`. A [result](https://doc.rust-lang.org/std/result/) is a type that could either be an `Ok(())` or an error.
+Note how all the instruction handlers in an Anchor program have a return type of `Result<()>`. In Rust, [`Result<T, E>`](https://doc.rust-lang.org/std/result/) contains either `Ok(T)` with a success value of type `T` or `Err(E)` with an error value of type `E`. In these handlers, the success value is the unit value `()`.
 
 ## Question and Answers
 ### Why does `Ok(())` not have a semicolon at the end?
 If you add it, your code won't compile. If the final statement in Rust does not have a semicolon, then the value on that line is returned.
 
-### Why does `Ok(())` have an extra set of parenthesis?
+### Why does `Ok(())` have an extra set of parentheses?
 The `()` means "unit" in Rust, which you can think of as being a void in C or a Nothing in Haskell. Here, `Ok` is an enum which contains a unit type. That is what get returns. Functions that don't return things implicitly return the unit type in Rust. An `Ok(())` with no semicolon is syntactically equivalent to return `Ok(())`;. Note the semicolon at the end.
 
 
-### How come the `if statements` above are missing parenthesis?
+### How come the `if statements` above are missing parentheses?
 Those are optional in Rust.
 
 ## Learn more with RareSkills

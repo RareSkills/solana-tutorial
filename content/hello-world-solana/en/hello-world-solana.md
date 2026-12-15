@@ -8,58 +8,60 @@ This is a Solana hello world tutorial. We will walk you through the steps to ins
 
 ## Installation steps
 
-### Install Rust
-Skip this if you already have Rust installed.
+### **Install the Solana CLI and Anchor**
+
+Anchor is a framework for Solana development. If you’ve used Hardhat to build and test Solidity contracts, you’ll use Anchor for the same tasks here.
+
+Solana’s quick installer includes Rust, the Solana CLI, Anchor, Node.js, and Yarn. On a fresh installation, it also installs the Anchor Version Manager (AVM) and uses it to select the Anchor CLI version. We’ll use Yarn to run the TypeScript tests. If you already have these tools, skip to the version checks below. On Windows, run the installer in an Ubuntu terminal under WSL. 
 
 ```bash
-# install rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-
-### Install Yarn
-You will need this to run the unit tests. Skip this if you already have yarn installed.
-
-```bash
-# install yarn -- assumes node js is installed
-corepack enable # corepack comes with node js
-```
-
-### Install the Solana cli and Anchor
-```
-# install solana
 curl --proto '=https' --tlsv1.2 -sSfL https://solana-install.solana.workers.dev | bash
 ```
 
-### Install Anchor
-Anchor is a framework for Solana development. It is quite similar to hardhat in many respects.
+Open a new terminal and verify that they were all installed correctly.
 
 ```bash
-# install anchor
-cargo install --git https://github.com/solana-foundation/anchor avm --force
-avm install latest
-avm use latest
+anchor --version
+solana --version
+rustc --version
+node --version
+yarn --version
 ```
+
+The versions we are using in this tutorial are Anchor CLI 1.2.2, Solana CLI 4.1.2 (Agave), and Rust 1.100.1. You can use AVM to install and select a specific version of Anchor, as shown below:
+
+```bash
+avm install 1.2.2
+avm use 1.2.2
+```
+
 
 ## Testing the installation
 
 ### Initialize and build an Anchor Program (for hello world)
-**Mac users:** we recommend calling your program `day_1` instead of `day1` because Anchor seems to silently insert underscores on Mac machines sometimes.
+Run anchor init to create a project named day_1. By default, `anchor init` splits the Rust program across several files and generates a Rust test. For this lesson, we’ll put the program in a single file, `lib.rs` using the template flag (`--template single`), generate a TypeScript test that uses Mocha (`--test-template mocha`), and use Yarn to install the test dependencies (`--package-manager yarn`)
 
 ```bash
-anchor init day1 # use day_1 if you have a mac
-cd day1
+anchor init day_1 --template single --test-template mocha --package-manager yarn
+cd day_1
 anchor build
 ```
 
 Depending on your machine and internet connection, this step may take a while. This is also where you are likely to run into installation problems, so please see the troubleshooting section if necessary.
 
 ### Configure Solana to run on localhost
+Point the Solana CLI at your local validator
 
 ```bash
 # shell 1
 
 solana config set --url localhost
+solana config get
 ```
+
+It should show you this:
+
+![Successful test run](./images/local-validator-set-solana.png)
 
 ### Run the test validator node
 Run the following command in a new shell, not in the Anchor project. But do not close the shell where you ran `anchor build`. This is running a local (test) Solana node instance on your machine:
@@ -80,7 +82,7 @@ anchor keys sync
 ```
 
 ### Run the tests
-Run this in the Anchor project
+Run this in the Anchor project. Anchor’s default Rust test uses LiteSVM to run the program without starting a local validator. That’s useful when you want to check the program’s behavior quickly. Here, we’ll test the program the way a TypeScript app would use it. Mocha runs our test, and the Anchor client sends transactions to the local validator. This lets us check that the client and program work together and watch the logs as each transaction runs.
 
 ```bash
 # shell 1
