@@ -15,7 +15,7 @@ In the code above, the transaction will revert if `foobar` is passed a value of 
 
 How do we do this in Solana, or specifically, in the Anchor framework?
 
-Anchor has equivalents for Solidity's custom error and require statements. Their [documentation](https://www.anchor-lang.com/docs/errors) on the subject is quite good, but we will also explain how to halt transactions when the function arguments are not what we want them to be.
+Anchor has equivalents for Solidity's custom error and require statements. Their [documentation](https://www.anchor-lang.com/docs/features/errors) on the subject is quite good, but we will also explain how to halt transactions when the function arguments are not what we want them to be.
 
 The Solana program below has a function `limit_range` which will only accept values 10 to 100 inclusive:
 
@@ -56,7 +56,7 @@ The following code unit tests the program above:
 
 ```javascript
 import * as anchor from "@anchor-lang/core";
-import { Program, AnchorError } from "@anchor-lang/anchor"
+import { Program, AnchorError } from "@anchor-lang/core"
 import { Day4 } from "../target/types/day4";
 import { assert } from "chai";
 
