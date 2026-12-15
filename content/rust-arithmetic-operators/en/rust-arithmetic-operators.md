@@ -185,7 +185,6 @@ Transaction executed in slot 368489:
 
 <!-- ![Solana test log screenshot](https://static.wixstatic.com/media/935a00_7a141f2236be45708917b8c2cf601121~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a141f2236be45708917b8c2cf601121~mv2.png) -->
 
-**Tip**: If you are stuck with an issue on your Anchor tests, try Googling for "[Solana web3 js](https://solana-labs.github.io/solana-web3.js/)" as it relates to your error. The Typescript library used by Anchor is the Solana Web3 JS library.
 
 ## Math in Solana
 
@@ -205,7 +204,7 @@ Arithmetic overflow was a common attack vector in Solidity until version 0.8.0 b
 
 ### Method 1: overflow-checks = true in Cargo.toml
 
-If `overflow-checks` is set to true under [profile.release] in the workspace’s Cargo.toml, Rust adds overflow checks to release builds. Cargo disables these checks by default in release builds, but Anchor 1.2.2 enables them in new projects. See the screenshot of Cargo.toml below.
+If `overflow-checks` is set to true under [profile.release] in the workspace’s Cargo.toml, Rust adds overflow checks to release builds. Cargo disables these checks by default in release builds, but Anchor 1.2.2 enables them in new projects. See the screenshot of `Cargo.toml` below:
 
 ![cargo.toml overflow-checks key set to true](https://static.wixstatic.com/media/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png/v1/fill/w_350,h_317,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png)
 
@@ -251,11 +250,11 @@ Solana is indeed cheap to use compared to Ethereum, but that does not mean your 
 
 The Solana logs terminal also shows how many compute units were used. We've provided benchmarks for the checked and unchecked subtraction below.
 
-With overflow protection disabled consumes 824 compute units:
+With overflow protection disabled, the program consumes 824 compute units:
 
 ![Solana log with overflow protection disabled](https://static.wixstatic.com/media/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png)
 
-With overflow protection enabled in consumes 872 compute units:
+With overflow protection enabled, the program consumes 872 compute units:
 
 ![Solana log with overflow protection enabled](https://static.wixstatic.com/media/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png)
 
@@ -264,11 +263,11 @@ In the example above, the program consumed `824` of the `200,000` available comp
 For a v1 example, we ran a subtraction program on a local validator and set the transaction’s compute-unit limit to 10,000. With overflow protection disabled, the program consumed 1,171 compute units:
 
 
-![v1 Overflow Disabled](./images/v1-overflow-disabled.png)
+![Solana v1 transaction logs with overflow protection disabled](./images/v1-overflow-disabled.png)
 With overflow protection enabled, the same program consumed 1,180 compute units:
 
-![v1 Overflow Enabled](./images/v1-overflow-enabled.png)
-Enabling overflow protection cost an additional 9 compute units in this run. In both logs, of 10,000 is the limit we set when we created the v1 transaction.
+![Solana v1 transaction logs with overflow protection enabled](./images/v1-overflow-enabled.png)
+Enabling overflow protection cost an additional 9 compute units in this run. In both logs, the 10,000 CU is the limit we set when we created the v1 transaction.
 
 We'll revisit transaction cost later.
 
