@@ -12,7 +12,7 @@ This is a Solana hello world tutorial. We will walk you through the steps to ins
 
 Anchor is a framework for Solana development. If you’ve used Hardhat to build and test Solidity contracts, you’ll use Anchor for the same tasks here.
 
-Solana’s quick installer includes Rust, the Solana CLI, Anchor, Node.js, and Yarn. On a fresh installation, it also installs the Anchor Version Manager (AVM) and uses it to select the Anchor CLI version. We’ll use Yarn to run the TypeScript tests. If you already have these tools, skip to the version checks below. On Windows, run the installer in an Ubuntu terminal under WSL. 
+Solana’s quick installer includes Rust, the Solana CLI, Anchor, Node.js, and Yarn. On a fresh installation, it also installs the Anchor Version Manager (AVM) and uses it to select the Anchor CLI version. We'll use Yarn to run the TypeScript tests. You can use npm or pnpm instead if preferred, just adjust the test commands accordingly. If you already have these tools, skip to the version checks below. On Windows, run the installer in an Ubuntu terminal under WSL. 
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSfL https://solana-install.solana.workers.dev | bash
@@ -92,7 +92,7 @@ anchor test --skip-local-validator
 
 The command above runs the test for our program. If you have not already created a test wallet, Anchor will give you instructions for how to do so. We do not provide those instructions here because it will be dependent on your OS and file structure. You may also need to airdrop yourself some local Sol by running `solana airdrop 100 {YOUR_WALLET_ADDRESS}` in the terminal. You can get your wallet address by running `solana address` in the command line.
 
-The expected output is as follows:
+After running the test, the expected output is as follows:
 
 ![Successful test run](https://static.wixstatic.com/media/935a00_2a7ef8344f2f4b44a49d7cbeb25838ab~mv2.png/v1/fill/w_1480,h_280,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_2a7ef8344f2f4b44a49d7cbeb25838ab~mv2.png)
 
