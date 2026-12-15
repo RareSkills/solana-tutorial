@@ -8,58 +8,60 @@ This is a Solana hello world tutorial. We will walk you through the steps to ins
 
 ## Installation steps
 
-### Install Rust
-Skip this if you already have Rust installed.
+### **Install the Solana CLI and Anchor**
+
+Anchor is a framework for Solana development. If you’ve used Hardhat to build and test Solidity contracts, you’ll use Anchor for the same tasks here.
+
+Solana’s quick installer includes Rust, the Solana CLI, Anchor, Node.js, and Yarn. On a fresh installation, it also installs the Anchor Version Manager (AVM) and uses it to select the Anchor CLI version. We'll use Yarn to run the TypeScript tests. You can use npm or pnpm instead if preferred, just adjust the test commands accordingly. If you already have these tools, skip to the version checks below. On Windows, run the installer in an Ubuntu terminal under WSL. 
 
 ```bash
-# install rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-
-### Install Yarn
-You will need this to run the unit tests. Skip this if you already have yarn installed.
-
-```bash
-# install yarn -- assumes node js is installed
-corepack enable # corepack comes with node js
-```
-
-### Install the Solana cli and Anchor
-```
-# install solana
 curl --proto '=https' --tlsv1.2 -sSfL https://solana-install.solana.workers.dev | bash
 ```
 
-### Install Anchor
-Anchor is a framework for Solana development. It is quite similar to hardhat in many respects.
+Open a new terminal and verify that they were all installed correctly.
 
 ```bash
-# install anchor
-cargo install --git https://github.com/solana-foundation/anchor avm --force
-avm install latest
-avm use latest
+anchor --version
+solana --version
+rustc --version
+node --version
+yarn --version
 ```
+
+The versions we are using in this tutorial are Anchor CLI 1.2.2, Solana CLI 4.1.2 (Agave), and Rust 1.100.1. You can use AVM to install and select a specific version of Anchor, as shown below:
+
+```bash
+avm install 1.2.2
+avm use 1.2.2
+```
+
 
 ## Testing the installation
 
 ### Initialize and build an Anchor Program (for hello world)
-**Mac users:** we recommend calling your program `day_1` instead of `day1` because Anchor seems to silently insert underscores on Mac machines sometimes.
+Run anchor init to create a project named day_1. By default, `anchor init` splits the Rust program across several files and generates a Rust test. For this lesson, we’ll put the program in a single file, `lib.rs` using the template flag (`--template single`), generate a TypeScript test that uses Mocha (`--test-template mocha`), and use Yarn to install the test dependencies (`--package-manager yarn`)
 
 ```bash
-anchor init day1 # use day_1 if you have a mac
-cd day1
+anchor init day_1 --template single --test-template mocha --package-manager yarn
+cd day_1
 anchor build
 ```
 
 Depending on your machine and internet connection, this step may take a while. This is also where you are likely to run into installation problems, so please see the troubleshooting section if necessary.
 
 ### Configure Solana to run on localhost
+Point the Solana CLI at your local validator
 
 ```bash
 # shell 1
 
 solana config set --url localhost
+solana config get
 ```
+
+It should show you this:
+
+![Successful test run](./images/local-validator-set-solana.png)
 
 ### Run the test validator node
 Run the following command in a new shell, not in the Anchor project. But do not close the shell where you ran `anchor build`. This is running a local (test) Solana node instance on your machine:
@@ -80,7 +82,7 @@ anchor keys sync
 ```
 
 ### Run the tests
-Run this in the Anchor project
+Run this in the Anchor project. Anchor’s default Rust test uses LiteSVM to run the program without starting a local validator. That’s useful when you want to check the program’s behavior quickly. Here, we’ll test the program the way a TypeScript app would use it. Mocha runs our test, and the Anchor client sends transactions to the local validator. This lets us check that the client and program work together and watch the logs as each transaction runs.
 
 ```bash
 # shell 1
@@ -88,9 +90,9 @@ Run this in the Anchor project
 anchor test --skip-local-validator
 ```
 
-The command above runs the test for our program. If you have not already created a test wallet, Anchor will give you instructions for how to do so. We do not provide those instructions here because it will be dependent on your OS and file structure. You may also need to airdrop yourself some local Sol by running `solana airdrop 100 {YOUR_WALLET_ADDRESS}` in the terminal. You can get your wallet address by running `solana address` in the command line.
+The command above runs the test for our program. If you have not already created a test wallet, Anchor will give you instructions for how to do so. We do not provide those instructions here because it will be dependent on your OS and file structure. You may also need to airdrop yourself some local SOL by running `solana airdrop 100 {YOUR_WALLET_ADDRESS}` in the terminal. You can get your wallet address by running `solana address` in the command line.
 
-The expected output is as follows:
+After running the test, the expected output is as follows:
 
 ![Successful test run](https://cdn.rareskills.io/github-images/4113e65be1caa01a-935a00_2a7ef8344f2f4b44a49d7cbeb25838ab_mv2.png)
 
@@ -168,70 +170,9 @@ There is nothing special about the name initialize in this context, and so we ca
 When the tests run against a node, we will be able to query the node for state changes. If you are not able to get the node to run, it is okay to run `anchor test` without the `--skip-local-validator` flag. However, you will have a harder time developing and testing, so we recommend getting the local validator to work.
 
 ## Troubleshooting
-Solana is a rapidly developing software, and you may run into installation issues. We've documented the ones you are most likely to encounter the following sections.
-
-Our tutorial series was written with the following versions:
-* Anchor = version 0.29.0
-* Solana = version 1.16.25
-* Rustc = 1.77.0-nightly
-
-You can change the Anchor version by running:
-```bash
-avm install 0.29.0
-avm use 0.29.0
-```
-
-### error: package `solana-program v1.18.0` cannot be built
-```
-error: package `solana-program v1.18.0` cannot be built because it requires rustc 1.72.0 or newer, while the currently active rustc version is 1.68.0-dev
-Either upgrade to rustc 1.72.0 or newer, or use
-cargo update -p solana-program@1.18.0 --precise ver
-```
-
-Check the version of Solana you are running using `solana --version`. Then plug that version into the `ver` above. An example resolution is shown below:
-
-![Check Solana version](https://cdn.rareskills.io/github-images/82aea9f6558c5f48-935a00_c534515dbb7c4362a9ad831b30579ad2_mv2.png)
-
-### error[E0658]: use of unstable library feature 'build_hasher_simple_hash_one'
-If you get the following error:
-```bash
-error[E0658]: use of unstable library feature 'build_hasher_simple_hash_one'
---> src/random_state.rs:463:5
-|
-463 | / fn hash_one<T: Hash>(&self, x: T) -> u64 {
-464 | | RandomState::hash_one(self, x)
-465 | | }
-| |_____^
-|
-= note: see issue #86161 https://github.com/rust-lang/rust/issues/86161 for more information
-= help: add #![feature(build_hasher_simple_hash_one)] to the crate attributes to enable
-```
-
-Run the following command: `cargo update -p ahash@0.8.7 --precise 0.8.6`.  
-
-**Credit**: [https://solana.stackexchange.com/questions/8800/cant-build-hello-world](https://solana.stackexchange.com/questions/8800/cant-build-hello-world)
-
-### Error: Deploying program failed: Error processing Instruction 1: custom program error: 0x1
-
-```bash
-Error: Deploying program failed: Error processing Instruction 1: custom program error: 0x1
-There was a problem deploying: Output { status: ExitStatus(unix_wait_status(256)), stdout: "", stderr: "" }.
-```
-
-If you get this error, your keys are not synced. Run `anchor keys sync`.
-
-### Error: failed to send transaction: Transaction simulation failed: Attempt to load a program that does not exist
-Your keys are not synced. Run `anchor keys sync`. 
 
 ### Error: Your configured rpc port: 8899 is already in use
 You ran `anchor test` without `--skip-local-validator` while the validator is running in the background. Either turn off the validator and run `anchor test` or run `anchor test --skip-local-validator` with the validator running. Skip local validator means skip the temporary one it creates for the project, not the one running in the background.
-
-### Error: Account J7t...zjK has insufficient funds for spend
-Run the command below to airdrop 100 SOL to your development address:
-
-```bash
-solana airdrop 100 J7t...zjK
-```
 
 ### Error: RPC request error: cluster version query failed
 
@@ -242,41 +183,14 @@ There was a problem deploying: Output { status: ExitStatus(unix_wait_status(256)
 
 This means the `solana-test-validator` is not running in the background. Run `solana-test-validator` in another shell.
 
-### thread 'main' panicked at 'called `Option::unwrap()` on a `None` value'
-
-```bash
-thread 'main' panicked at 'called `Option::unwrap()` on a `None` value', /Users/username/.cargo/git/checkouts/anchor-50c4b9c8b5e0501f/347c225/lang/syn/src/idl/file.rs:214:73
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-
-It's likely you didn't run `anchor build` yet.
-
-### I'm using Mac and I get Error: failed to start validator: Failed to create ledger at test-ledger: blockstore error
-Follow the instructions in this [Stack Exchange thread](https://solana.stackexchange.com/questions/4499/cant-start-solana-test-validator-on-macos-13-0-1/4761#4761).
-
 ### I don't have corepack on my Mac despite having node.js
 Run the following commands:
 
 ```bash
 brew install corepack
-brew link --overwrite corepack
 ```
 
 **Credit**: [https://stackoverflow.com/questions/70082424/command-not-found-corepack-when-installing-yarn-on-node-v17-0-1](https://stackoverflow.com/questions/70082424/command-not-found-corepack-when-installing-yarn-on-node-v17-0-1)
-
-### error: not a directory:
-
-```bash
-BPF SDK: /Users/rareskills/.local/share/solana/install/releases/stable-43daa37937907c10099e30af10a5a0b43e2dd2fe/solana-release/bin/sdk/bpf
-cargo-build-bpf child: rustup toolchain list -v
-cargo-build-bpf child: rustup toolchain link bpf /Users/rareskills/.local/share/solana/install/releases/stable-43daa37937907c10099e30af10a5a0b43e2dd2fe/solana-release/bin/sdk/bpf/dependencies/bpf-tools/rust
-error: not a directory:
-```
-
-clear the cache: run `rm -rf ~/.cache/solana/*`.
-
-### Error: target/idl/day_1.json doesn't exist. Did you run `anchor build`?
-Create a new project and name it day_1 instead of day1. Anchor seems to silently insert underscores on some machines.
 
 ## Learn more with RareSkills
 This tutorial is the first in our free [Solana Course](https://rareskills.io/solana-tutorial).

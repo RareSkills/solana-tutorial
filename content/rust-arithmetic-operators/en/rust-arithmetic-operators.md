@@ -24,7 +24,7 @@ contract Day2 {
 Let's start a new project
 
 ```bash
-anchor init day2
+anchor init day2 --template single --test-template mocha
 cd day2
 anchor build
 anchor keys sync
@@ -133,7 +133,7 @@ When we run the test, we see the new log.
 
 ### Array of numbers
 
-Next we add a function (and test) to illustrate passing an array of numbers. In Rust, a "vector", or `Vec` is what Solidity calls an "array."
+Next, we add a function and a test to show how to pass an array of numbers. The function takes a `Vec<u64>`, a growable list of u64 values, similar to a dynamic array (`uint64[]`) in Solidity.
 
 ```rust
 pub fn initialize(ctx: Context<Initialize>,
@@ -185,7 +185,6 @@ Transaction executed in slot 368489:
 
 <!-- ![Solana test log screenshot](https://cdn.rareskills.io/github-images/1ec6f84abd2c76ab-935a00_7a141f2236be45708917b8c2cf601121_mv2.png) -->
 
-**Tip**: If you are stuck with an issue on your Anchor tests, try Googling for "[Solana web3 js](https://solana-labs.github.io/solana-web3.js/)" as it relates to your error. The Typescript library used by Anchor is the Solana Web3 JS library.
 
 ## Math in Solana
 
@@ -195,7 +194,7 @@ Solana has some, although limited, native support for floating point operations.
 
 > However, it's best to avoid floating point operations because of how computationally intensive they are (we will see an example of this later). Note that Solidity has *no* native support for floating point operations.
 
-Read more about the limitations of using floats [here](https://docs.solana.com/developing/on-chain-programs/limitations#float-rust-types-support).
+Read more about the limitations of using floats [here](https://solana.com/developers/docs/programs/limitations#float-rust-types-support).
 
 ## Arithmetic Overflow
 
@@ -205,11 +204,11 @@ Arithmetic overflow was a common attack vector in Solidity until version 0.8.0 b
 
 ### Method 1: overflow-checks = true in Cargo.toml
 
-If the key `overflow-checks` is set to `true` in the Cargo.toml file, then Rust will add overflow checks at the compiler level. See the screenshot of Cargo.toml next:
+If `overflow-checks` is set to true under [profile.release] in the workspace’s Cargo.toml, Rust adds overflow checks to release builds. Cargo disables these checks by default in release builds, but Anchor 1.2.2 enables them in new projects. See the screenshot of `Cargo.toml` below:
 
 ![cargo.toml overflow-checks key set to true](https://cdn.rareskills.io/github-images/badc1fdfb9b80bb2-935a00_f7addf4ad1314e70acc2dc025aa2631d_mv2.png)
 
-If the Cargo.toml file is configured in this manner, you don't need to worry about overflow.
+A `u64` can hold values from `0` to `u64::MAX` (`18,446,744,073,709,551,615`). Adding `1` to `u64::MAX` is an example of overflow because the result is above that range. Subtracting `1` from `0` is an example of underflow because the result is below that range. With overflow checks enabled, both operations panic. With checks disabled, the addition wraps around to `0`, and the subtraction wraps around to `u64::MAX`
 
 However, adding overflow checks increases the compute cost of the transaction (we will revisit this shortly). So under some circumstances where compute cost is an issue, you may wish to set `overflow-checks` to `false`. To strategically check for overflows, you can use the Rust `checked_*` operators in Rust.
 
@@ -227,7 +226,7 @@ let xSafe: u64 = y.checked_add(z).unwrap(); // will panic if overflow happens
 // checked_sub, checked_mul, etc are also available
 ```
 
-**Exercise 1**: Set `overflow-checks = true` create a test case where you underflow a `u64` by doing `0 - 1`. You will need to pass those numbers in as arguments or the code won't compile. What happens?
+**Exercise 1**: Set `overflow-checks = true` and create a test case where you underflow a `u64` by doing `0 - 1`. You will need to pass those numbers in as arguments or the code won't compile. What happens?
 
 
 You'll see the transaction fails (with a rather cryptic error message shown below) when the test runs. That's because Anchor turned on overflow protection:
@@ -243,7 +242,7 @@ Should you just leave `overflow-checks = true` in the Cargo.toml file for your A
 
 ## Solana compute units 101
 
-In Ethereum, a transaction runs until it consumes the "gas limit" specified by the transaction. Solana calls "gas" a "compute unit." By default, a transaction is limited to 200,000 compute units. If more than 200,000 compute units are consumed, the transaction reverts.
+In Ethereum, a transaction can use up to the gas limit it specifies. Solana measures execution in compute units (CUs). For legacy and `v0` transactions, each instruction that calls a user-deployed program adds `200,000` CUs to the default transaction limit, which is capped at `1,400,000` CUs. In the newer `v1` format, you set the limit directly in the transaction message. If you leave it unset, it defaults to `0` CUs. In either format, the transaction fails if it exceeds its compute-unit limit.
 
 ### Determining compute costs of a transaction in Solana
 
@@ -251,19 +250,28 @@ Solana is indeed cheap to use compared to Ethereum, but that does not mean your 
 
 The Solana logs terminal also shows how many compute units were used. We've provided benchmarks for the checked and unchecked subtraction below.
 
-With overflow protection disabled consumes 824 compute units:
+With overflow protection disabled, the program consumes 824 compute units:
 
 ![Solana log with overflow protection disabled](https://cdn.rareskills.io/github-images/a7b884111f6af4f5-935a00_9a62a329009141ce921cc279c1c8caf5_mv2.png)
 
-With overflow protection enabled in consumes 872 compute units:
+With overflow protection enabled, the program consumes 872 compute units:
 
 ![Solana log with overflow protection enabled](https://cdn.rareskills.io/github-images/fa3e88bb90e60ec3-935a00_77f7568de9da41e093468fdf5b8be9ee_mv2.png)
 
-As you can see, just doing a simple math operation takes up almost 1000 units. Since we have 200k units, we can only do a few hundred simple arithmetic operations within the per-transaction gas limit. So, while transactions on Solana are generally cheaper than on Ethereum, we are still limited by a relatively small compute unit cap and would not be able to carry out computationally intensive tasks like fluid dynamic simulations on the Solana chain.
+In the example above, the program consumed `824` of the `200,000` available compute units with overflow protection disabled and `872` with it enabled. Enabling overflow protection added `48` CUs in this run. The log measures the entire program invocation, so it doesn’t tell us how many subtractions would fit within the transaction’s budget.
+
+For a v1 example, we ran a subtraction program on a local validator and set the transaction’s compute-unit limit to 10,000. With overflow protection disabled, the program consumed 1,171 compute units:
+
+
+![Solana v1 transaction logs with overflow protection disabled](./images/v1-overflow-disabled.png)
+With overflow protection enabled, the same program consumed 1,180 compute units:
+
+![Solana v1 transaction logs with overflow protection enabled](./images/v1-overflow-enabled.png)
+Enabling overflow protection cost an additional 9 compute units in this run. In both logs, the 10,000 CU is the limit we set when we created the v1 transaction.
 
 We'll revisit transaction cost later.
 
-## Powers does not use the same syntax as Solidity
+## Powers do not use the same syntax as Solidity
 
 In Solidity, if we want to raise `x` to the `y` power, we do
 
@@ -294,7 +302,7 @@ Let's take the cube root of 50. The cube root function for floats is built into 
 // because `cbrt()` is not available for u64
 pub fn initialize(ctx: Context<Initialize>, a: f32) -> Result<()> {
   msg!("You said {:?}", a.cbrt());
-  Ok(());
+  Ok(())
 }
 ```
 
