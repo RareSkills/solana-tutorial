@@ -194,7 +194,7 @@ Solana has some, although limited, native support for floating point operations.
 
 > However, it's best to avoid floating point operations because of how computationally intensive they are (we will see an example of this later). Note that Solidity has *no* native support for floating point operations.
 
-Read more about the limitations of using floats [here](https://docs.solana.com/developing/on-chain-programs/limitations#float-rust-types-support).
+Read more about the limitations of using floats [here](https://solana.com/developers/docs/programs/limitations#float-rust-types-support).
 
 ## Arithmetic Overflow
 
@@ -226,7 +226,7 @@ let xSafe: u64 = y.checked_add(z).unwrap(); // will panic if overflow happens
 // checked_sub, checked_mul, etc are also available
 ```
 
-**Exercise 1**: Set `overflow-checks = true` create a test case where you underflow a `u64` by doing `0 - 1`. You will need to pass those numbers in as arguments or the code won't compile. What happens?
+**Exercise 1**: Set `overflow-checks = true` and create a test case where you underflow a `u64` by doing `0 - 1`. You will need to pass those numbers in as arguments or the code won't compile. What happens?
 
 
 You'll see the transaction fails (with a rather cryptic error message shown below) when the test runs. That's because Anchor turned on overflow protection:
@@ -271,7 +271,7 @@ Enabling overflow protection cost an additional 9 compute units in this run. In 
 
 We'll revisit transaction cost later.
 
-## Powers does not use the same syntax as Solidity
+## Powers do not use the same syntax as Solidity
 
 In Solidity, if we want to raise `x` to the `y` power, we do
 
@@ -302,7 +302,7 @@ Let's take the cube root of 50. The cube root function for floats is built into 
 // because `cbrt()` is not available for u64
 pub fn initialize(ctx: Context<Initialize>, a: f32) -> Result<()> {
   msg!("You said {:?}", a.cbrt());
-  Ok(());
+  Ok(())
 }
 ```
 
