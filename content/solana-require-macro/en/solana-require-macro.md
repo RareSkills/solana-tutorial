@@ -104,7 +104,7 @@ describe("day4", () => {
 pub mod day_4 {
     use super::*;
 
-    pub fn limit_range(ctxThen : Context<LimitRange>, a: u64) -> Result<()> {
+    pub fn limit_range(ctx: Context<LimitRange>, a: u64) -> Result<()> {
         require!(a >= 10, MyError::AisTooSmall);
         require!(a <= 100, MyError::AisTooBig);
         msg!("Result = {}", a);
@@ -114,7 +114,7 @@ pub mod day_4 {
     // NEW FUNCTION
     pub fn func(ctx: Context<LimitRange>) -> Result<()> {
         msg!("Will this print?");
-        return err!(MyError::AlwaysErrors);
+        err!(MyError::AlwaysErrors)
     }
 }
 
@@ -180,12 +180,12 @@ contract DoesNotLog {
 }
 ```
 
-**Exercise**: What happens if you put a `msg!` macro before the return error statements in a Solana program function? What happens if you replace `return err!` with `Ok(())`? Below we have a function that logs something with `msg!` then returns an error. See if the contents of the `msg!` macro get logged.
+**Exercise**: What happens if you put a `msg!` macro before the return error statements in a Solana program function? What happens if you replace the final `err!(...)` expression with `Ok(())`? Below we have a function that logs something with `msg!` then returns an error. See if the contents of the `msg!` macro get logged.
 
 ```rust
 pub fn func(ctx: Context<ReturnError>) -> Result<()> {
     msg!("Will this print?");
-    return err!(Day4Error::AlwaysErrors);
+    err!(Day4Error::AlwaysErrors)
 }
 
 #[derive(Accounts)]
@@ -211,17 +211,17 @@ Therefore, Anchor programs should always return something — either an `Ok(())`
 
 In Anchor, errors are an enum with the `#[error_code]` attribute.
 
-Note how all the functions in Solana have a return type of `Result<()>`. A [result](https://doc.rust-lang.org/std/result/) is a type that could either be an `Ok(())` or an error.
+Note how all the instruction handlers in an Anchor program have a return type of `Result<()>`. In Rust, [`Result<T, E>`](https://doc.rust-lang.org/std/result/) contains either `Ok(T)` with a success value of type `T` or `Err(E)` with an error value of type `E`. In these handlers, the success value is the unit value `()`.
 
 ## Question and Answers
 ### Why does `Ok(())` not have a semicolon at the end?
 If you add it, your code won't compile. If the final statement in Rust does not have a semicolon, then the value on that line is returned.
 
-### Why does `Ok(())` have an extra set of parenthesis?
+### Why does `Ok(())` have an extra set of parentheses?
 The `()` means "unit" in Rust, which you can think of as being a void in C or a Nothing in Haskell. Here, `Ok` is an enum which contains a unit type. That is what get returns. Functions that don't return things implicitly return the unit type in Rust. An `Ok(())` with no semicolon is syntactically equivalent to return `Ok(())`;. Note the semicolon at the end.
 
 
-### How come the `if statements` above are missing parenthesis?
+### How come the `if statements` above are missing parentheses?
 Those are optional in Rust.
 
 ## Learn more with RareSkills
