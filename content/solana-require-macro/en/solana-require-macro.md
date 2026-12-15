@@ -207,7 +207,7 @@ The expected result is that "`Will this print?`" will print when you return `Ok(
 In Solidity, a failed `require` halts the current call with the `REVERT` opcode. Solana has no such opcode. An Anchor instruction handler returns `Ok(())` on success or `Err(...)` on failure. An error fails the entire transaction, and the runtime rolls back the state changes of every instruction in it, including the ones that already succeeded.
 
 
-Therefore, Solana programs should always return something — either an `Ok(())` or an `Error`.
+Therefore, Anchor programs should always return something — either an `Ok(())` or an `Error`.
 
 In Anchor, errors are an enum with the `#[error_code]` attribute.
 
