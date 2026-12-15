@@ -1,6 +1,6 @@
 # Arithmetic and Basic Types in Solana and Rust
 
-![Hero image showing the Solana logo and a calculator](https://static.wixstatic.com/media/935a00_d380d746614c490b9722b0bd3c1ddf0d~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d380d746614c490b9722b0bd3c1ddf0d~mv2.jpg)
+![Hero image showing the Solana logo and a calculator](https://cdn.rareskills.io/github-images/a1e0358451488ace-935a00_d380d746614c490b9722b0bd3c1ddf0d_mv2.jpg)
 
 Today we will learn how to create a Solana program that accomplishes the same things as the Solidity contract below. We will also learn how Solana handles arithmetic issues like overflow.
 
@@ -100,7 +100,7 @@ Transaction executed in slot 367357:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana test log screenshot](https://static.wixstatic.com/media/935a00_081ec643fd234a8c8dce3b34d4c5ecaa~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_081ec643fd234a8c8dce3b34d4c5ecaa~mv2.png) -->
+<!-- ![Solana test log screenshot](https://cdn.rareskills.io/github-images/f952b3d03dcc833d-935a00_081ec643fd234a8c8dce3b34d4c5ecaa_mv2.png) -->
 
 ### Passing a string
 
@@ -183,7 +183,7 @@ Transaction executed in slot 368489:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana test log screenshot](https://static.wixstatic.com/media/935a00_7a141f2236be45708917b8c2cf601121~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a141f2236be45708917b8c2cf601121~mv2.png) -->
+<!-- ![Solana test log screenshot](https://cdn.rareskills.io/github-images/1ec6f84abd2c76ab-935a00_7a141f2236be45708917b8c2cf601121_mv2.png) -->
 
 
 ## Math in Solana
@@ -206,7 +206,7 @@ Arithmetic overflow was a common attack vector in Solidity until version 0.8.0 b
 
 If `overflow-checks` is set to true under [profile.release] in the workspace’s Cargo.toml, Rust adds overflow checks to release builds. Cargo disables these checks by default in release builds, but Anchor 1.2.2 enables them in new projects. See the screenshot of `Cargo.toml` below:
 
-![cargo.toml overflow-checks key set to true](https://static.wixstatic.com/media/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png/v1/fill/w_350,h_317,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png)
+![cargo.toml overflow-checks key set to true](https://cdn.rareskills.io/github-images/badc1fdfb9b80bb2-935a00_f7addf4ad1314e70acc2dc025aa2631d_mv2.png)
 
 A `u64` can hold values from `0` to `u64::MAX` (`18,446,744,073,709,551,615`). Adding `1` to `u64::MAX` is an example of overflow because the result is above that range. Subtracting `1` from `0` is an example of underflow because the result is below that range. With overflow checks enabled, both operations panic. With checks disabled, the addition wraps around to `0`, and the subtraction wraps around to `u64::MAX`
 
@@ -231,7 +231,7 @@ let xSafe: u64 = y.checked_add(z).unwrap(); // will panic if overflow happens
 
 You'll see the transaction fails (with a rather cryptic error message shown below) when the test runs. That's because Anchor turned on overflow protection:
 
-![Exercise 1 error message](https://static.wixstatic.com/media/935a00_2ed0f5f6e2bb4d858e556662dbe458a2~mv2.png/v1/fill/w_740,h_272,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2ed0f5f6e2bb4d858e556662dbe458a2~mv2.png)
+![Exercise 1 error message](https://cdn.rareskills.io/github-images/89aa0fbdf349fdfb-935a00_2ed0f5f6e2bb4d858e556662dbe458a2_mv2.png)
 
 **Exercise 2**: Now change `overflow-checks` to `false`, then run the test again. You should see an underflow value of 18446744073709551615.
 
@@ -252,11 +252,11 @@ The Solana logs terminal also shows how many compute units were used. We've prov
 
 With overflow protection disabled, the program consumes 824 compute units:
 
-![Solana log with overflow protection disabled](https://static.wixstatic.com/media/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png)
+![Solana log with overflow protection disabled](https://cdn.rareskills.io/github-images/a7b884111f6af4f5-935a00_9a62a329009141ce921cc279c1c8caf5_mv2.png)
 
 With overflow protection enabled, the program consumes 872 compute units:
 
-![Solana log with overflow protection enabled](https://static.wixstatic.com/media/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png)
+![Solana log with overflow protection enabled](https://cdn.rareskills.io/github-images/fa3e88bb90e60ec3-935a00_77f7568de9da41e093468fdf5b8be9ee_mv2.png)
 
 In the example above, the program consumed `824` of the `200,000` available compute units with overflow protection disabled and `872` with it enabled. Enabling overflow protection added `48` CUs in this run. The log measures the entire program invocation, so it doesn’t tell us how many subtractions would fit within the transaction’s budget.
 
@@ -321,7 +321,7 @@ Transaction executed in slot unspecified:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana logs floats computational cost](https://static.wixstatic.com/media/935a00_c213af0c6371485a9eb71c345f08cc80~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c213af0c6371485a9eb71c345f08cc80~mv2.png) -->
+<!-- ![Solana logs floats computational cost](https://cdn.rareskills.io/github-images/67c12d20fa031ab3-935a00_c213af0c6371485a9eb71c345f08cc80_mv2.png) -->
 
 **Exercise 4**: Build a calculator that does the +, -, x, and ÷. and also sqrt and log10.
 
