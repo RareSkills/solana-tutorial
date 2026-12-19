@@ -6,26 +6,23 @@ In Solidity, the `msg.sender` is a global variable that represents the address t
 
 In Solana, there is no equivalent to `msg.sender`.
 
-There is an equivalent to `tx.origin` but you should be aware that Solana transactions can have multiple signers, so we could think of it as having "multiple tx.origins".
-
-To get the "`tx.origin`" address in Solana, you need to set it up by adding Signer account to the function context and pass the caller's account to it when calling the function.
+Solana transactions can have multiple signers. To get a signer’s address, add a `Signer<'info>` account to the instruction’s accounts struct and pass the signer’s account when calling the instruction.
 
 Let's see an example of how we can access the transaction signer's address in Solana:
 ```rust
 use anchor_lang::prelude::*;
 
-declare_id!("Hf96fZsgq9R6Y1AHfyGbhi9EAmaQw2oks8NqakS6XVt1");
+// Replace this with your own program id
+declare_id!("HhhRDM8dnxmPpSZy1rJ5TwBPf8CTimkEYN87E587x1HY");
 
 #[program]
 pub mod day14 {
     use super::*;
 
     pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        let the_signer1: &mut Signer = &mut ctx.accounts.signer1;
-
         // Function logic....
 
-        msg!("The signer1: {:?}", *the_signer1.key);
+        msg!("The signer1: {:?}", ctx.accounts.signer1.key());
 
         Ok(())
     }
@@ -33,39 +30,49 @@ pub mod day14 {
 
 #[derive(Accounts)]
 pub struct Initialize<'info> {
-    #[account(mut)]
     pub signer1: Signer<'info>,
 }
 ```
 
-From the above code snippet, the `Signer<'info>` is used to verify that the `signer1` account in the `Initialize<'info>` account struct has signed the transaction.
+In the code above, `Signer<'info>` checks that the signer1 account in the `Initialize<'info>` struct has signer privileges for this instruction.
 
-In the `initialize` function, the `signer1` account is mutably referenced from the context and assigned to `the_signer1` variable.
-
-Then lastly, we logged the `signer1`'s pubkey (address) using the `msg!` macro and passing in `*the_signer1.key` , which dereferences and access the `key` field or method on the actual value being pointed to by `the_signer1`.
+In the `initialize` function, we get `signer1`’s public key (address) with `ctx.accounts.signer1.key()` and log it using the `msg!` macro.
 
 Next is to write a test for the above program:
 ```typescript
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
+import { assert } from "chai";
+import { Day14 } from "../target/types/day14";
+
 describe("Day14", () => {
-  // Configure the client to use the local cluster.
   anchor.setProvider(anchor.AnchorProvider.env());
 
   const program = anchor.workspace.Day14 as Program<Day14>;
 
-  it("Is signed by a single signer", async () => {
-    // Add your test here.
-    const tx = await program.methods.initialize().accounts({
-      signer1: program.provider.publicKey
-    }).rpc();
+  it("logs the signer's address", async () => {
+    const signer = program.provider.publicKey!;
 
-    console.log("The signer1: ", program.provider.publicKey.toBase58());
+    const sig = await program.methods
+      .initialize()
+      .accounts({ signer1: signer })
+      .rpc({ commitment: "confirmed" });
+
+    const tx = await program.provider.connection.getTransaction(sig, {
+      commitment: "confirmed",
+      maxSupportedTransactionVersion: 0,
+    });
+
+    const logs = tx?.meta?.logMessages ?? [];
+    assert.include(logs, `Program log: The signer1: ${signer.toBase58()}`);
+    console.log(logs);
   });
 });
 ```
 
-In the test, we passed our wallet account as signer to the `signer1` account, then called the initialize function. Following that, we logged the wallet account on the console to verify its consistency with the one in our program.
+In the test, we passed our wallet’s public key as `signer1`, then called the `initialize` function. We used the returned transaction signature to fetch the transaction with `getTransaction` and checked that the program logs contained our wallet’s public key.
 
-**Exercise:** What did you notice from the outputs in **shell_1** (commands terminal) and **shell_3** (logs terminal) after running the test?
+**Exercise:** Run the test. What did you notice from the outputs in **shell_1** (commands terminal) and **shell_3** (logs terminal) after running the test?
 
 ## Multiple signers
 In Solana, we can also have more than one signer sign a transaction, you can think of this as batching up a bunch of signatures and sending it in one transaction. One use-case is doing a multisig transaction in one transaction.
@@ -74,18 +81,16 @@ To do that, we just add more Signer structs to the account struct in our program
 ```rust
 use anchor_lang::prelude::*;
 
-declare_id!("Hf96fZsgq9R6Y1AHfyGbhi9EAmaQw2oks8NqakS6XVt1");
+// Replace this with your own program id
+declare_id!("HhhRDM8dnxmPpSZy1rJ5TwBPf8CTimkEYN87E587x1HY");
 
 #[program]
 pub mod day14 {
     use super::*;
 
     pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        let the_signer1: &mut Signer = &mut ctx.accounts.signer1;
-        let the_signer2: &mut Signer = &mut ctx.accounts.signer2;
-
-        msg!("The signer1: {:?}", *the_signer1.key);
-        msg!("The signer2: {:?}", *the_signer2.key);
+        msg!("The signer1: {:?}", ctx.accounts.signer1.key());
+        msg!("The signer2: {:?}", ctx.accounts.signer2.key());
 
         Ok(())
     }
@@ -99,30 +104,45 @@ pub struct Initialize<'info> {
 ```
 The above example is somewhat the same as the single signer example, with one notable difference. In this case, we added another Signer account (`signer2`) to the `Initialize` struct and also logged both signers pubkey in the **initialize** function.
 
-Calling the **initialize** function with multiple signers is different, compared to a single signer. The test below shows how to invoke a function with multiple signers:
+Each `Signer<'info>` field checks that the account has signer privileges. If you pass the same public key as both `signer1` and `signer2`, one signature satisfies both checks. The test below uses two different public keys:
 ```typescript
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
+import { assert } from "chai";
+import { Day14 } from "../target/types/day14";
+
 describe("Day14", () => {
+
   // Configure the client to use the local cluster.
   anchor.setProvider(anchor.AnchorProvider.env());
 
   const program = anchor.workspace.Day14 as Program<Day14>;
 
-  // generate a signer to call our function
-  let myKeypair = anchor.web3.Keypair.generate();
+  it("logs both signers' addresses", async () => {
+    const signer1 = program.provider.publicKey!;
 
-  it("Is signed by multiple signers", async () => {
+    // generate a signer to call our function
+    const myKeypair = anchor.web3.Keypair.generate();
+
     // Add your test here.
-    const tx = await program.methods
+    const sig = await program.methods
       .initialize()
       .accounts({
-        signer1: program.provider.publicKey,
+        signer1,
         signer2: myKeypair.publicKey,
       })
       .signers([myKeypair])
-      .rpc();
+      .rpc({ commitment: "confirmed" });
 
-    console.log("The signer1: ", program.provider.publicKey.toBase58());
-    console.log("The signer2: ", myKeypair.publicKey.toBase58());
+    const tx = await program.provider.connection.getTransaction(sig, {
+      commitment: "confirmed",
+      maxSupportedTransactionVersion: 0,
+    });
+
+    const logs = tx?.meta?.logMessages ?? [];
+    assert.include(logs, `Program log: The signer1: ${signer1.toBase58()}`);
+    assert.include(logs, `Program log: The signer2: ${myKeypair.publicKey.toBase58()}`);
+    console.log(logs);
   });
 });
 ```
@@ -142,7 +162,8 @@ Here's an example of how to implement "onlyOwner" functionality in Solana:
 ```rust
 use anchor_lang::prelude::*;
 
-declare_id!("Hf96fZsgq9R6Y1AHfyGbhi9EAmaQw2oks8NqakS6XVt1");
+// Replace this with your own program id
+declare_id!("HhhRDM8dnxmPpSZy1rJ5TwBPf8CTimkEYN87E587x1HY");
 
 // NOTE: Replace with your wallet's public key
 const OWNER: &str = "8os8PKYmeVjU1mmwHZZNTEv5hpBXi5VvEKGzykduZAik";
@@ -186,13 +207,13 @@ pub enum OnlyOwnerError {
 In the context of the code above, the `OWNER` variable stores the pubkey (address) associated with my local Solana wallet. Be sure to replace the OWNER variable with your wallet's pubkey before testing. You can easily retrieve your pubkey by running the `solana address` command.
 
 
-The `#[access_control]` attribute executes the given access control method before running the main instruction. When the initialize function is called, the access control method (`check`) is executed prior to the initialize function. The `check` method accepts a referenced context as argument, then it checks if the signer of the transaction equals the value of the `OWNER` variable. The `require_keys_eq!` macro ensures two pubkeys values are equal, if true, it executes the initialize function, else, it reverts with the `NotOwner` custom error.
+The `#[access_control]` attribute executes the given access control method before running the main instruction. When the initialize function is called, the access control method (`check`) is executed prior to the initialize function. The `check` function uses the `require_keys_eq!` macro to compare that account’s public key with OWNER. If the keys differ, check returns `NotOwner` before the body of initialize runs.
 
 ### Testing the onlyOwner functionality — happy case
 In the test below, we are calling the initialize function and signing the transaction using the owner's keypair:
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { Day14 } from "../target/types/day14";
 
 describe("day14", () => {
@@ -222,6 +243,10 @@ Run test `anchor test --skip-local-validator` , if everything was done correctly
 ### Testing if the signer is not the owner — attack case
 Using a different keypair that is not the owner to call the initialize function and sign the transaction will throw an error since the function call is restricted to only the owner:
 ```typescript
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
+import { Day14 } from "../target/types/day14";
+
 describe("day14", () => {
   // Configure the client to use the local cluster.
   anchor.setProvider(anchor.AnchorProvider.env());
