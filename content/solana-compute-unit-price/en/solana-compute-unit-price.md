@@ -1,6 +1,6 @@
 # Introduction to Solana Compute Units and Transaction Fees
 
-![Solana Compute Units](https://static.wixstatic.com/media/935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0~mv2.jpeg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0~mv2.jpeg)
+![Solana Compute Units](https://cdn.rareskills.io/github-images/c0f5d48405c3ecf8-935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0_mv2.jpeg)
 
 In Ethereum, the price of a transaction is computed as $\text{gasUsed} \times \text{effectiveGasPrice}$. This tells us how much Ether will be spent to include the transaction on the blockchain. Before a transaction is sent, the sender specifies a gas limit and must be able to cover the maximum fee. The sender pays for gas used. If the transaction runs out of gas, its execution reverts and the gas is still charged.
 
@@ -233,6 +233,6 @@ Solana handles this using compute unit limit . Having a compute meter that limit
 In a later tutorial, we will deep dive into a simple program and it's bytecode, tweak it, understand the different compute unit costs and learn exactly how Solana bytecode works and how to analyze it.
 
 ## Learn more with RareSkills
-This tutorial is part of our [Solana course](https://www.rareskills.io/solana-tutorial).
+This tutorial is part of our [Solana course](https://rareskills.io/solana-tutorial).
 
 *Originally Published February, 23, 2024*
