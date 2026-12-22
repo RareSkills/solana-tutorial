@@ -2,17 +2,20 @@
 
 ![Solana Compute Units](https://cdn.rareskills.io/github-images/c0f5d48405c3ecf8-935a00_16bc80fd8b6d4b4eb9a0b49fd5ed0cb0_mv2.jpeg)
 
-In Ethereum, the price of a transaction is computed as $\text{gasUsed} \times \text{gasPrice}$. This tells us how much Ether will be spent to include the transaction on the blockchain. Before a transaction is sent, a gasLimit is specified and paid upfront. If the transaction runs out of gas, it reverts.
+In Ethereum, the price of a transaction is computed as $\text{gasUsed} \times \text{effectiveGasPrice}$. This tells us how much Ether will be spent to include the transaction on the blockchain. Before a transaction is sent, the sender specifies a gas limit and must be able to cover the maximum fee. The sender pays for gas used. If the transaction runs out of gas, its execution reverts and the gas is still charged.
 
-Unlike on EVM chains, Solana opcodes/instructions consume "compute units" (arguably a better name) not gas, and each transaction is soft-capped at 200,000 compute units. If the transaction costs more than 200,000 compute units, it reverts.
+Unlike on EVM chains, Solana opcodes consume “compute units” (arguably a better name). A legacy or `v0` transaction with a single instruction calling a deployed program gets a default limit of `200,000` compute units. A `v1` transaction sets its limit directly in the transaction message. If the limit is omitted in `v1`, it defaults to zero. In any of these formats, if a transaction exceeds its compute unit limit, it fails and its instruction state changes are rolled back.
 
-In Ethereum, gas costs for computing are treated the same as gas costs associated with storage. In Solana, storage is handled differently, so the pricing of persistent data in Solana is a different topic of discussion.
+In Ethereum, both computation and storage operations consume gas. In Solana, account storage and execution have separate costs, so the pricing of persistent data in Solana is a different topic of discussion.
 
-From the perspective of pricing running op codes however, Ethereum and Solana behave similarly.
 
-Both chains execute compiled bytecode and charge a fee for each instruction executed. Ethereum uses EVM bytecode, but Solana runs a modified version of [berkeley packet filter](https://en.wikipedia.org/wiki/Berkeley_Packet_Filter) called Solana packet filter.
+From the perspective of measuring the work done by opcodes, Ethereum and Solana behave similarly.
 
-Ethereum charges different prices for different op codes depending on how long they take to execute, ranging from one gas to thousands of gas. In Solana, each opcode costs one compute unit.
+Both chains execute compiled bytecode. Ethereum uses EVM bytecode, and Solana uses Solana Bytecode Format (sBPF), which is derived from [eBPF](https://en.wikipedia.org/wiki/Berkeley_Packet_Filter).
+
+Ethereum assigns different gas costs to different opcodes. In Solana, the runtime counts sBPF instructions in compute units, and system calls can consume additional compute units.
+
+
 
 ## What to do when you don't have enough compute units
 When performing heavy computational operations that cannot be done below the limit, the traditional strategy is to "save your work" and do it in multiple transactions. 
@@ -20,18 +23,17 @@ When performing heavy computational operations that cannot be done below the lim
 The "save your work" part needs to be put into permanent storage, which is not something we've covered yet. This is similar to if you were trying to iterate over a massive loop in Ethereum; you'd have a storage variable for the index you left off at, and a storage variable saving the computation done up to that point.
 
 ## Compute unit optimization
-As we already know, Solana uses the compute units to prevent the halting problem and preventing running code that runs forever. It has a compute unit limit per transaction of 200,000 CU (can be increased up to 1.4m CU at some extra cost) which if it (the chosen limit) is exceeded, the program terminates, all changed states revert back and fees are not returned back to the caller. This prevents attackers that intend to run a never ending or computationally intensive program on nodes to slow them down or stop the chain.
+As we already know, Solana uses compute units to limit how much work a transaction can do and stop code that would otherwise run forever. A transaction can request up to 1.4 million compute units. If it exceeds its compute unit limit, execution stops, the transaction’s instruction state changes are rolled back, and the fee is still charged. This prevents an attacker from using a single transaction to keep a validator busy indefinitely.
 
-However, unlike EVM chains, the computational resources used in a transaction does not affect the fees paid for that transaction. You will be charged as if you used your entire limit or if you used very little of it. For example, a 400 compute unit transaction costs the same as a 200,000 compute unit transaction.
+However, unlike on EVM chains, the compute units a Solana transaction actually uses do not affect its fee. For legacy and `v0` transactions, the priority fee is calculated using the requested compute unit limit and the price per compute unit. In `v1`, the transaction specifies the priority fee directly in lamports. For example, if two transactions each have one signature and no priority fee, they both cost `5,000` lamports even if one uses `400` compute units and the other uses `200,000`.
 
-In addition to compute units, the number of [signers for the Solana transaction](https://rareskills.io/post/msg-sender-solana) affects the compute unit cost. From the Solana [docs](https://docs.solana.com/developing/intro/transaction_fees#transaction-fee-calculation):
+The number of signatures affects the transaction’s base fee. Solana charges 5,000 lamports per signature, plus an optional priority fee. Our example has one transaction signature and no priority fee, so it costs 5,000 lamports.
 
-*"So right now, transaction fees are solely determined by the number of signatures that need to be verified in a transaction. The only limit on the number of signatures in a transaction is the max size of transaction itself. Each signature (64 bytes) in a transaction (max 1232 bytes) must reference a unique public key (32 bytes) so a single transaction could contain as many as 12 signatures (not sure why you would do that)."*
-
-We can see this in action with this little example. Start with an empty Solana program like so:
+We can see this in action with a program whose instruction body only returns successfully `Ok(())`. Create an Anchor project `anchor init compute_unit --template single --test-template mocha` and replace the `program/lib.rs` file with the code below:
 ```rust
 use anchor_lang::prelude::*;
 
+// Replace this with your own program ID.
 declare_id!("6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC");
 
 #[program]
@@ -39,6 +41,7 @@ pub mod compute_unit {
     use super::*;
 
     pub fn initialize(_ctx: Context<Initialize>) -> Result<()> {
+        // Measure the baseline cost of calling an instruction with an empty body.
         Ok(())
     }
 }
@@ -48,76 +51,87 @@ pub struct Initialize {}
 ```
 
 ### Update the test file:
+Run `anchor keys sync` to sync the program ID, and replace `tests/compute_unit.ts` with the following TypeScript test:
+
 ```javascript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
+import { assert } from "chai";
 import { ComputeUnit } from "../target/types/compute_unit";
 
 describe("compute_unit", () => {
-  // Configure the client to use the local cluster.
+  // Use the RPC endpoint and wallet configured by Anchor.
   anchor.setProvider(anchor.AnchorProvider.env());
+
   const program = anchor.workspace.ComputeUnit as Program<ComputeUnit>;
-  const defaultKeyPair = new anchor.web3.PublicKey(
-    // replace this with your default provider keypair, you can get it by running `solana address` in your terminal
-    "EXJupeVMqDbHk7xY4XP4TVXq22L3ZJxJ9Gm68hJccpLp"
-  );
 
-  it("Is initialized!", async () => {
-    // log the keypair's initial balance
-    let bal_before = await program.provider.connection.getBalance(
-      defaultKeyPair
-    );
-    console.log("before:", bal_before);
+ it("reports the payer balance, transaction fee, and compute units", async () => {
+    const sig = await program.methods
+      .initialize()
+      .rpc({ commitment: "confirmed" });
 
-    // call the initialize function of our program
-    const tx = await program.methods.initialize().rpc();
+    const tx = await program.provider.connection.getTransaction(sig, {
+      commitment: "confirmed",
+      maxSupportedTransactionVersion: 0,
+    });
 
-    // log the keypair's balance after
-    let bal_after = await program.provider.connection.getBalance(
-      defaultKeyPair
-    );
-    console.log("after:", bal_after);
+    if (!tx?.meta) {
+      throw new Error("Transaction metadata is unavailable");
+    }
 
-    // log the difference
-    console.log(
-      "diff:",
-      BigInt(bal_before.toString()) - BigInt(bal_after.toString())
-    );
+    const { preBalances, postBalances, fee, computeUnitsConsumed } = tx.meta;
+
+    // The fee payer is the first account in the transaction.
+    console.log("Before (lamports, approx.):", preBalances[0]);
+    console.log("After (lamports, approx.):", postBalances[0]);
+    console.log("Fee (lamports):", fee);
+    console.log("Compute units consumed:", computeUnitsConsumed);
+
+    assert.lengthOf(tx.transaction.signatures, 1);
+    assert.equal(fee, 5_000);
+    assert.isNumber(computeUnitsConsumed);
   });
 });
 ```
-*Note: In JavaScript, the "n" at the end of a number means it is a `BigInt`.*
 
-Run: `solana logs` also if you don't already have it running.
+Run: `solana logs` in a separate terminal in the same directory if you don't already have it running.
 
 When we run `anchor test --skip-local-validator` we get this output as the test logs and Solana validator logs:
 ```bash
 # test logs
 		compute_unit
-before: 15538436120
-after: 15538431120
-diff: 5000n
+Before (lamports, approx.): 499999999648316740
+After (lamports, approx.): 499999999648311740
+Fee (lamports): 5000
+Compute units consumed: 185
+
 
 
 # solana logs
-Status: Ok
-Log Messages:
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC invoke [1]
-  Program log: Instruction: Initialize
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC consumed 320 of 200000 compute units
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC success
+Transaction executed in slot 225:
+  Signature: 3SQgQ4EsnL45wizzVvG3jFnTw4M3v4XFnFpMEmFdNkjQiUaVeBGKWGW5FeVw56L4q47YNuKWk9NAdYWhncZqH5SL
+  Status: Ok
+  Log Messages:
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY invoke [1]
+    Program log: Instruction: Initialize
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY consumed 185 of 200000 compute units
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY success
 ```
-The balance difference of `5000` lamports is because we need/use only 1 signature (that of our default provider address) when sending this transaction. This is consistent with what we established above, i.e. `1 * 5000 = 5000`. Also notice that this costs 320 in compute units but this amount does not affect our transaction fee.
+The transaction fee is `5000` lamports because we use only one signature (that of our default provider wallet) and pay no priority fee. This is consistent with what we established above, i.e. `1 * 5000 = 5000`. Also notice that the transaction consumes 185 compute units. The fee is calculated independently of the compute units consumed.
 
 Now, let's add some complexity to our program and see what happens:
 ```rust
-pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-    let mut a = Vec::new();
-    a.push(1);
-    a.push(2);
-    a.push(3);
-    a.push(4);
-    a.push(5);
+pub fn initialize(_ctx: Context<Initialize>) -> Result<()> {
+    // Add five values so we can compare this instruction with the empty one.
+    let mut values = Vec::new();
+    values.push(1);
+    values.push(2);
+    values.push(3);
+    values.push(4);
+    values.push(5);
+
+    // Keep the compiler from treating the vector as unused during the benchmark.
+    std::hint::black_box(values.as_slice());
 
     Ok(())
 }
@@ -127,21 +141,30 @@ Surely, this should make some difference to our transaction fee right?
 When we run `anchor test --skip-local-validator` we get this output as the test logs and Solana validator logs:
 ```bash
 # test logs
-compute_unit
-before: 15538436120
-after: 15538431120
-diff: 5000n
+  compute_unit
+Before (lamports, approx.): 499999999576196350
+After (lamports, approx.): 499999999576191360
+Fee (lamports): 5000
+Compute units consumed: 378
+    ✔ reports the payer balance, transaction fee, and compute units (238ms)
+
+
+  1 passing (240ms)
+
+✨  Done in 1.28s.
 
 
 # solana logs
-Status: Ok
-Log Messages:
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC invoke [1]
-  Program log: Instruction: Initialize
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC consumed 593 of 200000 compute units
-  Program 6CCLqLGeyExCFegJDjRDirWQRRSbM5XNq3yKvmaWS2ZC success
+Transaction executed in slot 32170:
+  Signature: 4LQifQ8teBPoZZsVAGZCng1GuRyNUzq2Uj56HL8SAr2hPVQ2hKy1igidM3qhCaAoG7JR77Mvy2WBF8fbeHCvRHdt
+  Status: Ok
+  Log Messages:
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY invoke [1]
+    Program log: Instruction: Initialize
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY consumed 378 of 200000 compute units
+    Program 4ZdKAmEkwZSxhi2bfG6oBw9XqSwUHbfKnFX92hmsEkRY success
 ```
-We can see that this costs more compute units, almost double our first example. But this does not affect our transaction fees. This is expected and shows that truly, compute units do not affect the transaction fees paid by users.
+We can see that this uses more compute units, a little over double our first example (378 compared with 185). The transaction fee is still 5000 lamports because we still use one signature and pay no priority fee.
 
 **Regardless of the compute units consumed, the transaction charged 5000 lamports or 0.000005 SOL.**
 
@@ -150,61 +173,32 @@ Back to compute unit. So, why would we want to optimize compute units since it d
 + Second, a smaller transaction is more likely to be included in a block if there is significant network activity competing for blockspace.
 + Third, it will make your program more composable with other programs. If another program calls your program, the transaction does not get extra compute limit. Other programs might not want to integrate with yours if your transaction uses too much compute, leaving little for the original program.
 
-## Smaller integers save compute units
-The larger the value types used, the larger the compute unit consumed. It's best to use smaller types where applicable. Let's take the code example and comments:
+## Smaller integers can save compute units
+The larger the value types used, the larger the compute unit consumed. It's best to use smaller types where applicable. Let's take the code example:
 ```rust
-pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-    // this costs 600 CU (type defaults to Vec<i32>)
-    let mut a = Vec::new();
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
+pub fn initialize(_ctx: Context<Initialize>) -> Result<()> {
+    // Change i32 to u8, i64, or u64 and rerun the test after each change.
+    let mut values: Vec<i32> = Vec::new();
 
-    // this costs 618 CU
-    let mut a: Vec<u64> = Vec::new();
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
+    // Push the same six values for every type so the runs are comparable.
+    values.push(1);
+    values.push(1);
+    values.push(1);
+    values.push(1);
+    values.push(1);
+    values.push(1);
 
-    // this costs 600 CU (same as the first one but the type was explicitly denoted)
-    let mut a: Vec<i32> = Vec::new();
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-
-    // this costs 618 CU (takes the same space as u64)
-    let mut a: Vec<i64> = Vec::new();
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-
-    // this costs 459 CU
-    let mut a: Vec<u8> = Vec::new();
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
-    a.push(1);
+    // Keep the compiler from treating the vector as unused during the benchmark.
+    std::hint::black_box(values.as_slice());
 
     Ok(())
 }
 ```
-Notice the reduction in compute unit cost as the integer type reduced. This is expected as larger types take up larger space in memory than smaller types regardless of the value represented.
 
-Generating a program derived account (PDA) on-chain using `find_program_address` may use more compute units because this method iterates over calls to `create_program_address` until it finds a PDA that's not on the ed25519 curve. To reduce the compute cost, use `find_program_address()` off-chain and pass the resulting bump seed to the program when possible. More on this is discussed in a later section as its out of scope for this section.
+As an exercise, run the test, then change the type from `Vec<i32>` to `Vec<u8>`, `Vec<i64>`, and `Vec<u64>`, rerunning the test each time. Observe the difference in compute usage.
+
+Generating a program-derived address (PDA) on-chain using `find_program_address` may use more compute units because this method iterates over calls to `create_program_address` until it finds a PDA that's not on the ed25519 curve. To reduce the compute cost, store the canonical bump seed when you create the account and use it to verify the address on later calls. More on this is discussed in a later section as its out of scope for this section.
+
 
 This is not an exhaustive list but a few points to give an idea of what makes a program more computationally intensive than another.
 
@@ -232,7 +226,7 @@ This allows us to build programs for various use cases e.g. (based on events lis
 The program is only executed when we need it (i.e. when an event is emitted in the kernel). For example, say you want to get the name of a file and data written to it when it is written to, we listen/register/subscribe to the `vfs_write()` syscall event. Now, whenever that file is written to, we have that data at our disposal.
 
 ## Solana Bytecode Format (SBF)
-Solana Bytecode Format is a variant of eBPF with certain changes and the one that stands out the most is the removal of the bytecode verifier. The bytecode verifier is present in eBPF to ensure that all possible execution paths are finite and safe to execute.
+Solana Bytecode Format(sBPF) is a variant of eBPF with certain changes and the one that stands out the most is the removal of the bytecode verifier. The bytecode verifier is present in eBPF to ensure that all possible execution paths are finite and safe to execute.
 
 Solana handles this using compute unit limit . Having a compute meter that limits computational resources spent with a cap moves safety checks to the runtime and allows arbitrary memory access, indirect jumps, loops, and other interesting behaviours.
 
