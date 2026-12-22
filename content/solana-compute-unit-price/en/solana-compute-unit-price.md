@@ -29,7 +29,7 @@ However, unlike on EVM chains, the compute units a Solana transaction actually u
 
 The number of signatures affects the transaction’s base fee. Solana charges 5,000 lamports per signature, plus an optional priority fee. Our example has one transaction signature and no priority fee, so it costs 5,000 lamports.
 
-We can see this in action with a program whose instruction body only returns successfully `Okay(())`. Create an Anchor project `anchor init compute_unit --template single --test-template mocha` and replace the `program/lib.rs` file with the code below:
+We can see this in action with a program whose instruction body only returns successfully `Ok(())`. Create an Anchor project `anchor init compute_unit --template single --test-template mocha` and replace the `program/lib.rs` file with the code below:
 ```rust
 use anchor_lang::prelude::*;
 
