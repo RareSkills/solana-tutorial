@@ -1,6 +1,6 @@
 # Initializing Accounts in Solana and Anchor
 
-![Storage in Solana](https://static.wixstatic.com/media/935a00_9b3ad24040c140d1bc4cfb2738faf1ca~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9b3ad24040c140d1bc4cfb2738faf1ca~mv2.jpg)
+![Storage in Solana](https://cdn.rareskills.io/github-images/6956673319985560-935a00_9b3ad24040c140d1bc4cfb2738faf1ca_mv2.jpg)
 Up until this point, none of our tutorials have used "storage variables" or stored anything permanent.
 
 In Solidity and Ethereum, a more exotic design pattern to store data is SSTORE2 or SSTORE3 where the data is stored in the bytecode of another smart contract.
@@ -38,7 +38,7 @@ The following diagram shows how Ethereum maintains state. Each account is a leaf
 In Solana, **everything is an account** that can potentially hold data. Sometimes we refer to one account as a “program account” or another account as a “storage account.” Program accounts have their executable flag set to true, whereas storage accounts have their executable flag set to false.
 
 Below, we can see Solana storage is a giant key-value store from Solana addresses to an account:
-![Solana Accounts](https://static.wixstatic.com/media/935a00_6d6699f68686415db71640130e8e7344~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_6d6699f68686415db71640130e8e7344~mv2.jpg)
+![Solana Accounts](https://cdn.rareskills.io/github-images/133e527de7af3025-935a00_6d6699f68686415db71640130e8e7344_mv2.jpg)
 
 Imagine if Ethereum had no storage variables and smart contracts were mutable by default. To store data, you had to create other "smart contracts" and keep the data in their bytecode, then modify it when necessary. This is one mental model of Solana.
 
@@ -49,7 +49,7 @@ In Ethereum, storage variables are directly coupled to the smart contract. Unles
 The way storage is "tied to" a program is via the owner field.
 
 In the image below, we see the account B is owned by the program account A. We know A is a program account because "executable" is set to `true`. This indicates that the data field of B will be storing data for A:
-![program storage for solana](https://static.wixstatic.com/media/935a00_f849336947924da0a21ccb33e978d0ed~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f849336947924da0a21ccb33e978d0ed~mv2.jpg)
+![program storage for solana](https://cdn.rareskills.io/github-images/511efbcc3ed26469-935a00_f849336947924da0a21ccb33e978d0ed_mv2.jpg)
 
 ## Solana storage accounts need to be initialized before they can be used
 In Ethereum, we can directly write to a storage variable that we haven’t used before. However, in Solana, we have to create a storage account and allocate enough space for the data we intend to store before we can write to it.
@@ -132,7 +132,7 @@ pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
 }
 ```
 
-<!-- ![Solana initialize program](https://static.wixstatic.com/media/935a00_92a7cce9e0ac44ffa7a996035060b4eb~mv2.png/v1/fill/w_1480,h_136,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_92a7cce9e0ac44ffa7a996035060b4eb~mv2.png) -->
+<!-- ![Solana initialize program](https://cdn.rareskills.io/github-images/d18165973305bcdc-935a00_92a7cce9e0ac44ffa7a996035060b4eb_mv2.png) -->
 It is not mandatory that functions for initializing accounts be empty, we could have custom logic. But for our example, it is empty. It is also not mandatory that functions which `initialize` accounts be called initialize, but it is a helpful name.
 
 ### 2) The Initialize struct
@@ -140,15 +140,15 @@ The `Initialize` Struct contains references to the resources needed to initializ
 + `my_storage`: a struct of type `MyStorage` we are initializing.
 + `signer`: the wallet that provides the SOL required to make the new account rent-exempt. (We will discuss rent exemption in a later tutorial.)
 + `system_program`: we will discuss it later in this tutorial.
-![Annotated Initialize struct](https://static.wixstatic.com/media/935a00_c5a51bc46f954b57b767299a8fb4817d~mv2.png/v1/fill/w_1480,h_1004,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_c5a51bc46f954b57b767299a8fb4817d~mv2.png)
+![Annotated Initialize struct](https://cdn.rareskills.io/github-images/c006727381ec1839-935a00_c5a51bc46f954b57b767299a8fb4817d_mv2.png)
 
 The `'info` keyword is a [Rust lifetime](https://doc.rust-lang.org/rust-by-example/scope/lifetime.html). That is a large topic and is best treated as boilerplate for now.
 
 We will focus on the macro above `my_storage`, as this is where the action for initialization is happening.
 
 ### 3) The `my_storage` field in the Initialize struct
-The attribute macro above the `my_storage` field (<span style="color:#8d28a4">purple arrow</span>) is how Anchor knows this transaction is intended to initialize this account (remember, an [attribute-like macro](https://www.rareskills.io/post/rust-attribute-derive-macro) starts with `#` and augments the struct with additional functionality):
-![annotation of struct fields](https://static.wixstatic.com/media/935a00_48be1af69ce54df281456844ff5fbec7~mv2.png/v1/fill/w_1160,h_848,al_c,q_90,enc_auto/935a00_48be1af69ce54df281456844ff5fbec7~mv2.png)
+The attribute macro above the `my_storage` field (<span style="color:#8d28a4">purple arrow</span>) is how Anchor knows this transaction is intended to initialize this account (remember, an [attribute-like macro](https://rareskills.io/post/rust-attribute-derive-macro) starts with `#` and augments the struct with additional functionality):
+![annotation of struct fields](https://cdn.rareskills.io/github-images/768f8522c78f44df-935a00_48be1af69ce54df281456844ff5fbec7_mv2.png)
 
 The important keyword here is `init`.
 
@@ -167,7 +167,7 @@ In our example, Anchor invokes the system program to create the `my_storage` acc
 
 ### 5) MyStorage struct
 Recall the data field inside the Solana account:
-![data highlighted in solana account](https://static.wixstatic.com/media/935a00_e8d248aad3044b65b99cd2459b6edef4~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e8d248aad3044b65b99cd2459b6edef4~mv2.jpg)
+![data highlighted in solana account](https://cdn.rareskills.io/github-images/4a64bffc5c4bb7e4-935a00_e8d248aad3044b65b99cd2459b6edef4_mv2.jpg)
 Under the hood, this is a byte sequence. The struct in the example above:
 
 ```rust
@@ -280,7 +280,7 @@ describe("basic_storage", () => {
 });
 ```
 When we run the test, the test fails because the second call to `initialize` throws an error. The expected output is as follows:
-![solana account cannot be initialized twice](https://static.wixstatic.com/media/935a00_a5c4242d593a446fb842c6028b436221~mv2.png/v1/fill/w_1480,h_400,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_a5c4242d593a446fb842c6028b436221~mv2.png)
+![solana account cannot be initialized twice](https://cdn.rareskills.io/github-images/5dafb77c84a52e40-935a00_a5c4242d593a446fb842c6028b436221_mv2.png)
 
 ## Don't forget to reset the validator if running the test multiple times
 If you are running your tests against the same local network, the storage account created by the first test will still exist. You will need to reset the local network before running the initialization test again.
