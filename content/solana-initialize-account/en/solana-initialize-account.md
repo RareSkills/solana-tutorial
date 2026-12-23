@@ -7,7 +7,7 @@ In Solidity and Ethereum, a more exotic design pattern to store data is SSTORE2 
 
 In Solana, this is not an exotic design pattern, it is the norm!
 
-Recall that we can update the bytecode of a Solana program (if we are the original deployer) at will unless the program is marked as immutable.
+Recall that we can update the bytecode of a Solana program if we hold the upgrade authority, unless the program is marked as immutable.
 
 Solana uses the same mechanism for data storage.
 
@@ -19,7 +19,7 @@ Storage slots in Ethereum are effectively a massive key-value store:
 }
 ```
 
-Solana's model is similar: it is a massive key-value store where the "key" is a base 58 encoded address and the value is a data blob that can be up to to 10MB large (or optionally hold nothing). It can be visualized as follows:
+Solana’s model is similar. It is a massive key-value store where the “key” is a 32-byte address, usually represented as a base58-encoded string, and the value is an account whose data can be up to 10 MiB in size (or optionally hold nothing). It can be visualized as follows:
 ```json
 {
     // key is a base58 encoded 32 byte sequence
@@ -34,8 +34,8 @@ Solana's model is similar: it is a massive key-value store where the "key" is a 
 In Ethereum, the bytecode of a smart contract and the storage variables of a smart contract are stored separately i.e. they are indexed differently and must be loaded using different APIs.
 
 The following diagram shows how Ethereum maintains state. Each account is a leaf in a Merkle tree. Note that the "storage variables" are stored "inside" the account of the smart contract (Account 1).
-![Ethereum Storage](https://cdn.rareskills.io/github-images/49e12af019a6c1c5-935a00_97cc771466624c4e832364f800f9ca55_mv2.jpg)
-In Solana, **everything is an account** that can potentially hold data. Sometimes we refer to one account as a "program account" or another account as a "storage account" but the only difference is whether the executable flag is set to true and how we intend to use the data field of the account.
+![Ethereum Storage](https://static.wixstatic.com/media/935a00_97cc771466624c4e832364f800f9ca55~mv2.jpg/v1/fill/w_1480,h_1110,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_97cc771466624c4e832364f800f9ca55~mv2.jpg)
+In Solana, **everything is an account** that can potentially hold data. Sometimes we refer to one account as a “program account” or another account as a “storage account.” Program accounts have their executable flag set to true, whereas storage accounts have their executable flag set to false.
 
 Below, we can see Solana storage is a giant key-value store from Solana addresses to an account:
 ![Solana Accounts](https://cdn.rareskills.io/github-images/133e527de7af3025-935a00_6d6699f68686415db71640130e8e7344_mv2.jpg)
@@ -44,23 +44,23 @@ Imagine if Ethereum had no storage variables and smart contracts were mutable by
 
 Another mental model for this is how everything is a file in Unix, just some files are executable. Solana accounts can be thought of as files. They hold content, but they also have metadata that indicates who owns the file, if it is executable, and so forth.
 
-In Ethereum, storage variables are directly coupled to the smart contract. Unless a smart contract grants write or read access via public variables, delegatecall, or some setter method, by default, a storage variable can only be written to or read by a single contract (though anyone can read the storage variables off chain). In Solana, all "storage variables" can be read by any program, but only its owner program can write to it.
+In Ethereum, storage variables are directly coupled to the smart contract. Unless a smart contract grants write or read access via public variables, delegatecall, or some setter method, by default, a storage variable can only be written to or read by a single contract (though anyone can read the storage variables off chain). In Solana, any program can read the data of an account passed to it, but only the program that owns the account can modify its data, provided the account is marked as writable.
 
 The way storage is "tied to" a program is via the owner field.
 
 In the image below, we see the account B is owned by the program account A. We know A is a program account because "executable" is set to `true`. This indicates that the data field of B will be storing data for A:
 ![program storage for solana](https://cdn.rareskills.io/github-images/511efbcc3ed26469-935a00_f849336947924da0a21ccb33e978d0ed_mv2.jpg)
 
-## Solana programs need to be initialized before they can be used
-In Ethereum, we can directly write to a storage variable that we haven't used before. However, Solana programs need an explicit initialization transaction. That is, we have to create the account before we can write data to it.
+## Solana storage accounts need to be initialized before they can be used
+In Ethereum, we can directly write to a storage variable that we haven’t used before. However, in Solana, we have to create a storage account and allocate enough space for the data we intend to store before we can write to it.
 
-*It is possible to initialize and write to a Solana account in one transaction — however this introduces security issues which will complicate the discussion if we deal with them now. For now, it suffices to say that Solana accounts must be initialized before they can be used.*
+It is possible to initialize and write to a Solana account in the same instruction. However, for this tutorial, we will initialize the account first and learn how to write to it in a subsequent tutorial.
 
 ## A basic storage example
 Let's translate the following Solidity code to Solana:
 ```solidity
 contract BasicStorage {
-    Struct MyStorage {
+    struct MyStorage {
         uint64 x;
     }
 
@@ -73,20 +73,24 @@ contract BasicStorage {
 ```
 It may seem strange that we wrapped a single variable in a struct.
 
-But in Solana programs, particularly Anchor, **all storage, or rather account data, is treated as a struct**. The reason is due to the flexibility of the account data. Since accounts are data blobs which can be quite large (up to 10MB), we need some "structure" to interpret the data, otherwise it is just a sequence of bytes with no meaning.
+But in Solana programs, particularly those written using Anchor, account data is typically represented using structs. The reason is due to the flexibility of the account data. Since accounts are data blobs which can be quite large (up to 10 MiB), we need some "structure" to interpret the data, otherwise it is just a sequence of bytes with no meaning.
 
 Behind the scenes, Anchor deserializes and serializes account data into structs when we try to read or write the data.
 
 As mentioned above, we need to initialize the Solana account before we can use it, so before we implement the `set()` function, we need to write the `initialize()` function.
 
 ## Account initialization boilerplate code
-Let's create a new Anchor project called `basic_storage`.
+Let’s create a new Anchor project called `basic_storage` using the single-file program template and TypeScript tests.
+```sh
+anchor init basic_storage --template single --test-template mocha
+```
 
 Below we have written the minimal code to initialize a `MyStorage` struct, which only holds one number, `x`. (See the struct `MyStorage` at the bottom of the code):
 ```rust
 use anchor_lang::prelude::*;
 use std::mem::size_of;
 
+// Remember to replace this with your own Program ID
 declare_id!("GLKUcCtHx6nkuDLTz5TNFrR4tt4wDNuk24Aid2GrDLC6");
 
 #[program]
@@ -134,7 +138,7 @@ It is not mandatory that functions for initializing accounts be empty, we could 
 ### 2) The Initialize struct
 The `Initialize` Struct contains references to the resources needed to initialize an account:
 + `my_storage`: a struct of type `MyStorage` we are initializing.
-+ `signer`: the wallet that is paying for the "gas" for storage of the struct. (Gas costs for storage are discussed later).
++ `signer`: the wallet that provides the SOL required to make the new account rent-exempt. (We will discuss rent exemption in a later tutorial.)
 + `system_program`: we will discuss it later in this tutorial.
 ![Annotated Initialize struct](https://cdn.rareskills.io/github-images/c006727381ec1839-935a00_c5a51bc46f954b57b767299a8fb4817d_mv2.png)
 
@@ -150,13 +154,16 @@ The important keyword here is `init`.
 
 When we `init` an account, we must supply additional information:
 + `payer` (<span style="color:#008aff">blue box</span>): who is paying the SOL for allocating storage. The signer is specified to be `mut` because their account balance will change, i.e. some SOL will be deducted from their account. Therefore, we annotate their account as "mutable."
-+ `space` (<span style="color:Orange">orange box</span>): this indicates how much space the account will take. Rather than figuring this out ourselves, we can use the `std::mem::size_of` utility and use the struct we are trying to store: `MyStorage` (<span style="color:Green">green box</span>), as an argument. The `+ 8` (<span style="color:#c14c8a">pink box</span>) we discuss in the following point.
-+ `seeds` and `bump` (<span style="color:Red">red box</span>): A program can own multiple accounts, it "discriminates" among the accounts with the "seed" which is used in calculating a "discriminator". The "discriminator" takes up 8 bytes, which is why we need to allocate the additional 8 bytes in addition to the space our struct takes up. The bump can be treated as boilerplate for now.
++ `space` (<span style="color:Orange">orange box</span>): this indicates how much space to allocate for the account data. Since our `MyStorage` struct (<span style="color:Green">green box</span>) only contains a single `u64`, we can use `std::mem::size_of` to calculate its size. However, this approach does not work for all structs because their size in memory may differ from their serialized size. We discuss the additional 8 bytes (<span style="color:#c14c8a">pink box</span>) below.
++ `seeds` and `bump` (<span style="color:Red">red box</span>): A program can own multiple accounts. We use the seeds and bump together with the program ID to derive the address of the account we are initializing. The bump can be treated as boilerplate for now.
++ `+ 8` (<span style="color:#c14c8a">pink box</span>): A program can own accounts that store different types of data. Anchor uses a “discriminator” to distinguish one account type from another. The discriminator takes up 8 bytes by default, which is why we need to allocate an additional 8 bytes beyond the space our struct takes up.
 
 This might seem like a lot to take in, don't worry. **Initializing an account can largely be treated as boilerplate for now.**
 
 ### 4) What is the system program?
-The `system program` is a program built into the Solana runtime (a bit like an [Ethereum precompile](https://rareskills.io/post/solidity-precompiles)) that transfers SOL from one account to another. We will revisit this in a later tutorial about transferring SOL. For now, we need to transfer SOL away from the signer, who is paying for the `MyStruct` storage, so the `system program` is always a part of initialization transactions.
+The `system program` is a program built into the Solana runtime (a bit like an [Ethereum precompile](https://www.rareskills.io/post/solidity-precompiles)) that can create accounts, allocate space for them, assign ownership and transfer SOL between accounts it owns.
+
+In our example, Anchor invokes the system program to create the `my_storage` account, allocate space for it, fund it with SOL from the signer and assign ownership to our `basic_storage` program.
 
 ### 5) MyStorage struct
 Recall the data field inside the Solana account:
@@ -170,8 +177,8 @@ pub struct MyStorage {
 }
 ```
 
-<!-- ![mystorage struct](https://cdn.rareskills.io/github-images/97dd67cd788e25b8-935a00_cf148c488d73448c8bcac500f6c72038_mv2.png) -->
-gets serialized into a byte sequence and stored in the `data` field when written to. During write, the `data` field is deserialized according to that struct.
+<!-- ![mystorage struct](https://static.wixstatic.com/media/935a00_cf148c488d73448c8bcac500f6c72038~mv2.png/v1/fill/w_700,h_214,al_c,lg_1,q_85,enc_auto/935a00_cf148c488d73448c8bcac500f6c72038~mv2.png) -->
+The struct gets serialized into a byte sequence and stored in the `data` field when written to. During a read, the `data` field is deserialized into the corresponding struct.
 
 In our example, we are only using one variable in the struct, though we could add more, or variables of another type, if we wanted to.
 
@@ -184,8 +191,8 @@ The `#[account]` macro implements all the magic transparently.
 ### 6) Unit test initialization
 The following Typescript code will run the Rust code above.
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { BasicStorage } from "../target/types/basic_storage";
 
 describe("basic_storage", () => {
@@ -193,51 +200,65 @@ describe("basic_storage", () => {
 
   const program = anchor.workspace.BasicStorage as Program<BasicStorage>;
 
-  it("Is initialized!", async () => {
-    const seeds = []
-    const [myStorage, _bump] = anchor.web3.PublicKey.findProgramAddressSync(seeds, program.programId);
+  it("Initializes the storage account", async () => {
+    const seeds: Buffer[] = [];
+
+    const [myStorage, _bump] =
+      anchor.web3.PublicKey.findProgramAddressSync(
+        seeds,
+        program.programId
+      );
 
     console.log("the storage account address is", myStorage.toBase58());
 
-    await program.methods.initialize().accounts({ myStorage: myStorage }).rpc();
+    await program.methods
+      .initialize()
+      .accountsPartial({ myStorage })
+      .rpc();
   });
 });
 ```
 Here is the output of the unit test:
-![solana account initialize test passing](https://cdn.rareskills.io/github-images/fddc91477142ca38-935a00_b13897889ff345e1aef2f801f1d46cef_mv2.png)
-We will learn more about this in a following tutorial, but Solana requires us to specify in advance the accounts a transaction will interact with. Since we are interacting with the account that stores `MyStruct`, we need to compute its "address" in advance and pass it to the `initialize()` function. This is done with the following Typescript code:
+![solana account initialize test passing](https://static.wixstatic.com/media/935a00_b13897889ff345e1aef2f801f1d46cef~mv2.png/v1/fill/w_1480,h_272,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_b13897889ff345e1aef2f801f1d46cef~mv2.png)
+
+We will learn more about this in a following tutorial, but Solana requires us to specify in advance the accounts a transaction will interact with. Since we are interacting with the account that stores `MyStorage`, its address must be included in the transaction.
+
+Although Anchor can automatically derive this address from the seeds specified in our Rust program, we calculated it ourselves in the test above using the following TypeScript code:
 ```typescript
-seeds = []
-const [myStorage, _bump] = 
+const seeds: Buffer[] = [];
+const [myStorage, _bump] =
     anchor.web3.PublicKey.findProgramAddressSync(seeds, program.programId);
 ```
 Note that `seeds` is an empty array, just like it is in the Anchor program.
 
 ### Predicting the account address in Solana is like create2 in Ethereum
-In Ethereum, the address of a contract created using create2 is dependent on:
-+ the address of the deploying contract
-+ a salt
-+ and the bytecode of the created contract
+In Ethereum, the address of a contract created using `create2` is dependent on:
++ The address of the deploying contract.
++ A salt.
++ The hash of the contract's initialization code.
 
 Predicting the address of initialized accounts in Solana is very similar except that it ignores the "bytecode". Specifically, it depends on:
-+ the program that owns the storage account, `basic_storage` (which is akin to the address of the deploying contract)
-+ and the `seeds` (which is akin to create2's "salt")
++ The program ID of `basic_storage` (which is akin to the address of the deploying contract).
++ The `seeds` (which are akin to CREATE2’s salt).
++ The bump, which is an additional seed used to derive a valid PDA.
 
 In all the examples in this tutorial, `seeds` is an empty array, but we will explore non-empty arrays in a later tutorial.
 
 ### Don't forget to convert my_storage to myStorage
-Anchor silently convert's Rust snake case to Typescript's camel case. When we supply `.accounts({myStorage: myStorage})` in Typescript to the initialize function, it is "filling out" the `my_storage` key in the `Initialize` struct in Rust (<span style="color:Green">green circle</span> below). The `system_program` and `Signer` are quietly filled in by Anchor:
-![snake case to camel case conversions](https://cdn.rareskills.io/github-images/cfe6dceb7aef8ab5-935a00_cda7e1e9f41340e695496e45de9cbbad_mv2.png)
 
-## Accounts cannot be initialized twice
-If we could reinitialize an account, that would be highly problematic since a user could wipe data from the system! Thankfully, Anchor defends against this in the background.
+Anchor silently converts Rust’s snake_case to TypeScript’s camelCase. When we supply `.accountsPartial({ myStorage: myStorage })` in TypeScript, we are "filling out" the `my_storage` field in the `Initialize` struct in Rust (<span style="color:Green">green circle</span> below). Anchor automatically fills in `system_program` and `signer`. In this example, Anchor can also derive `my_storage` automatically if we omit it.
+
+![snake case to camel case conversions](https://static.wixstatic.com/media/935a00_cda7e1e9f41340e695496e45de9cbbad~mv2.png/v1/fill/w_1480,h_1012,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_cda7e1e9f41340e695496e45de9cbbad~mv2.png)
+
+## Anchor's init constraint prevents an already initialized account from being initialized again
+If we could reinitialize an existing account, a user could potentially wipe its data. Thankfully, Anchor’s init constraint prevents us from initializing an account that is already initialized.
 
 If you run the test a second time (without resetting the local validator), you will get the error screenshotted below.
 
 Alternatively, you can run the following test if you aren't using the local validator:
 ```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { BasicStorage } from "../target/types/basic_storage";
 
 describe("basic_storage", () => {
@@ -245,15 +266,16 @@ describe("basic_storage", () => {
 
   const program = anchor.workspace.BasicStorage as Program<BasicStorage>;
 
-  it("Is initialized!", async () => {
-    const seeds = []
-    const [myStorage, _bump] = anchor.web3.PublicKey.findProgramAddressSync(seeds, program.programId);
- 
+  it("Attempts to initialize the storage account twice", async () => {
+    const seeds: Buffer[] = [];
+    const [myStorage, _bump] =
+      anchor.web3.PublicKey.findProgramAddressSync(seeds, program.programId);
+
     // ********************************************
     // **** NOTE THAT WE CALL INITIALIZE TWICE ****
     // ********************************************
-    await program.methods.initialize().accounts({myStorage: myStorage}).rpc();
-    await program.methods.initialize().accounts({myStorage: myStorage}).rpc();
+    await program.methods.initialize().accountsPartial({ myStorage }).rpc();
+    await program.methods.initialize().accountsPartial({ myStorage }).rpc();
   });
 });
 ```
@@ -261,7 +283,9 @@ When we run the test, the test fails because the second call to `initialize` thr
 ![solana account cannot be initialized twice](https://cdn.rareskills.io/github-images/5dafb77c84a52e40-935a00_a5c4242d593a446fb842c6028b436221_mv2.png)
 
 ## Don't forget to reset the validator if running the test multiple times
-Because the `solana-test-validator` will still remember the account from the first unit test, you'll want to reset the validator between tests using `solana-test-validator --reset`. Otherwise, you'll get the error above.
+If you are running your tests against the same local network, the storage account created by the first test will still exist. You will need to reset the local network before running the initialization test again.
+
+If you are using a manually started `solana-test-validator`, stop it and restart it with `solana-test-validator --reset`.
 
 ## Summary of initializing accounts
 The need to initialize an account will likely feel unnatural to most EVM developers.
