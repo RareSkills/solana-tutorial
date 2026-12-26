@@ -66,11 +66,13 @@ pub struct MyStorage {
 Below, we have slightly reordered the code to show the `set()` function, the `Set` struct, and the `MyStorage` struct close together:
 ![set() function explained](https://cdn.rareskills.io/github-images/e5140f2e97ee2d3c-935a00_c11d3593c0004a659db5921808157f34_mv2.png)
 We now explain how `ctx.accounts.my_storage.x = new_x` works:
-+ The accounts field (top <span style="color:#008aff">blue box</span>) in ctx gives us access to all the keys in the `Set` struct. This is not how you list the keys of a struct in Rust. accounts ability to refer to keys in the `Set` struct is magically inserted due to the `#[derive(Accounts)]` macro (lower <span style="color:#008aff">blue box</span>).
-+ The account `my_storage` (<span style="color:Orange">orange box</span>) is set to be mut or mutable (<span style="color:Green">green box</span>) because we intend to change a value in it, x (<span style="color:Red">red box</span>)
-+ The key `my_storage` (<span style="color:Orange">orange box</span>) give us a reference to the `MyStorage` account (<span style="color:#c1c146">yellow box</span>) by passing `MyStorage` as a generics parameter to `Account`. The fact that we used a key `my_storage` and a storage struct `MyStorage` is for readability, they don't need to be camel-cased variations of each other. What "ties them together" is illustrated with the <span style="color:#c1c146">yellow boxes</span> and <span style="color:#c1c146">yellow arrow</span>.
 
-Essentially, when `set()` is called, the caller (Typescript client) passes the `myStorage` account to `set()`. Inside this account is the address of the storage. Behind the scenes, set will load the storage, write the new value of `x`, serialize the struct, then store it back.
++ The accounts field (top <span style="color:#008aff">blue box</span>) in ctx gives us access to all the fields in the `Set` struct. The `#[derive(Accounts)]` macro (lower <span style="color:#008aff">blue box</span>) generates the code Anchor uses to load and validate the accounts in the `Set` struct before executing the `set()` function.
++ The account `my_storage` (<span style="color:Orange">orange box</span>) is set to be mut or mutable (<span style="color:Green">green box</span>) because we intend to change a value in it, x (<span style="color:Red">red box</span>)
+
++ The field `my_storage` (<span style="color:Orange">orange box</span>) gives us access to the data in the `MyStorage` account (<span style="color:#c1c146">yellow box</span>) because we passed `MyStorage` as a generic parameter to Account. The names `my_storage` and `MyStorage` are for readability. They don’t need to be camel-cased variations of each other. What ties them together is illustrated with the <span style="color:#c1c146">yellow boxes</span> and <span style="color:#c1c146">yellow arrow</span>.
+
+Essentially, when the TypeScript client calls `set()`, it passes the address of the `myStorage` account in the transaction. The Solana runtime loads that account, and Anchor deserializes its data into a `MyStorage` struct before `set()` runs. The function then updates `x`. After it returns `Ok(())`, Anchor serializes the struct back into the account's data. The change is saved only if the entire transaction succeeds.
 
 ## The Context struct Set
 The `Context` struct for `set()` is considerably simpler than `initialize` because it only needs one resource: a mutable reference to the `MyStorage` account.
@@ -86,11 +88,11 @@ pub struct Set<'info> {
 <!-- ![Context Struct Set](https://cdn.rareskills.io/github-images/55c2e8652826ab8b-935a00_38ac522d9abb4caea0b70248e7524656_mv2.png) -->
 Recall, a Solana transaction must specify in advance which accounts it will access. The struct for the `set()` function specifies it will be mutably (`mut`) accessing the `my_storage` account.
 
-The `seeds = []` and `bump` are used to derive the address of the account we will be modifying. Although the user is passing in the account for us, Anchor validates that the user is passing an account this program really owns by re-deriving the address and comparing it to what the user provided.
+The `seeds = []` and `bump` are used to derive the address of the account we will be modifying. Although the user is passing in the account for us, Anchor validates that the user is passing the correct account by re-deriving its address and comparing it to what the user provided.
 
-The term `bump` can be treated as boilerplate for now. But for the curious, it is used to ensure that the account is not a cryptographically valid public key. This is how the runtime knows this will be used as data storage for programs.
+You can treat `bump` as boilerplate for now. If you're curious, it is an extra byte added to the seeds so that the derived address falls off the Ed25519 curve. No private key exists for such an address, so only the program whose ID was used to derive it can sign for it.
 
-Even though our Solana program could derive the address of the storage account on its own, the user still needs to provide the account `myStorage` anyway. This is required by the Solana runtime for reasons we will discuss in an upcoming tutorial.
+Even though our Solana program could derive the address of the storage account on its own, the transaction still needs to include the `myStorage` account. Anchor can automatically derive and include this address for us. This requirement of the Solana runtime will be discussed in an upcoming tutorial.
 
 ## An alternative way to write the set function
 If we were writing several variables to the account, it would be rather clumsy to keep writing `ctx.accounts.my_storage` over and over like so:
