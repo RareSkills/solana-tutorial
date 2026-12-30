@@ -1,6 +1,6 @@
 # Solana counter tutorial: reading and writing data to accounts
 
-![Writing Data to accounts in Anchor Solana](https://static.wixstatic.com/media/935a00_e7c40bb8964749c68bcb39e80aae9679~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_e7c40bb8964749c68bcb39e80aae9679~mv2.jpg)
+![Writing Data to accounts in Anchor Solana](https://cdn.rareskills.io/github-images/6c9602bf29f0fc96-935a00_e7c40bb8964749c68bcb39e80aae9679_mv2.jpg)
 
 In our previous tutorial, we discussed how to initialize an account so that we could persist data in storage. This tutorial shows how to write to an account we have already initialized.
 
@@ -64,7 +64,7 @@ pub struct MyStorage {
 ## The set() function explained
 
 Below, we have slightly reordered the code to show the `set()` function, the `Set` struct, and the `MyStorage` struct close together:
-![set() function explained](https://static.wixstatic.com/media/935a00_c11d3593c0004a659db5921808157f34~mv2.png/v1/fill/w_1480,h_714,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_c11d3593c0004a659db5921808157f34~mv2.png)
+![set() function explained](https://cdn.rareskills.io/github-images/e5140f2e97ee2d3c-935a00_c11d3593c0004a659db5921808157f34_mv2.png)
 We now explain how `ctx.accounts.my_storage.x = new_x` works:
 + The accounts field (top <span style="color:#008aff">blue box</span>) in ctx gives us access to all the keys in the `Set` struct. This is not how you list the keys of a struct in Rust. accounts ability to refer to keys in the `Set` struct is magically inserted due to the `#[derive(Accounts)]` macro (lower <span style="color:#008aff">blue box</span>).
 + The account `my_storage` (<span style="color:Orange">orange box</span>) is set to be mut or mutable (<span style="color:Green">green box</span>) because we intend to change a value in it, x (<span style="color:Red">red box</span>)
@@ -83,7 +83,7 @@ pub struct Set<'info> {
 }
 ```
 
-<!-- ![Context Struct Set](https://static.wixstatic.com/media/935a00_38ac522d9abb4caea0b70248e7524656~mv2.png/v1/fill/w_1338,h_264,al_c,lg_1,q_85,enc_auto/935a00_38ac522d9abb4caea0b70248e7524656~mv2.png) -->
+<!-- ![Context Struct Set](https://cdn.rareskills.io/github-images/55c2e8652826ab8b-935a00_38ac522d9abb4caea0b70248e7524656_mv2.png) -->
 Recall, a Solana transaction must specify in advance which accounts it will access. The struct for the `set()` function specifies it will be mutably (`mut`) accessing the `my_storage` account.
 
 The `seeds = []` and `bump` are used to derive the address of the account we will be modifying. Although the user is passing in the account for us, Anchor validates that the user is passing an account this program really owns by re-deriving the address and comparing it to what the user provided.
@@ -119,7 +119,7 @@ solana account 9opwLZhoPdEh12DYpksnSmKQ4HTPSAmMVnRZKymMfGvn
 Replace the address with the one console logged from the unit tests.
 
 The output is as follows:
-![viewing our storage account](https://static.wixstatic.com/media/935a00_98f723c0f9a644cbb551cea8775b924b~mv2.png)
+![viewing our storage account](https://cdn.rareskills.io/github-images/19746f645665c32f-935a00_98f723c0f9a644cbb551cea8775b924b_mv2.png)
 The first 8 bytes (<span style="color:Green">green box</span>) are the discriminator. Our test stored the number `170` in the struct, this has a hex representation of `aa` which is shown in the <span style="color:Red">red box</span>.
 
 Of course, the command line is not the mechanism we want to use to view account data on the frontend, or if we want our program to view another program's account. This will be discussed in the following tutorial.

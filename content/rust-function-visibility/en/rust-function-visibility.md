@@ -1,6 +1,6 @@
 # Visibility and "inheritance" in Rust and Solana
 
-![Rust function visibillity](https://static.wixstatic.com/media/935a00_0cc717e55a18467587b68a28852aa476~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_0cc717e55a18467587b68a28852aa476~mv2.jpg)
+![Rust function visibillity](https://cdn.rareskills.io/github-images/b64dab18c227fa63-935a00_0cc717e55a18467587b68a28852aa476_mv2.jpg)
 
 Today we will be learning how Solidity's function visibility and contract inheritance can be conceptualized in Solana. There are four levels of function visibility in Solidity, they are:
 
@@ -316,6 +316,6 @@ In Solidity, we think a lot about function visibility because it's very critical
 Solidity achieves contract inheritance through classes, a feature that Rust, the language used in Solana, does not have. Nevertheless, you can still organize your code using Rust modules.
 
 ## Learn more with RareSkills
-This tutorial is part of our free [Solana course](https://www.rareskills.io/solana-tutorial).
+This tutorial is part of our free [Solana course](https://rareskills.io/solana-tutorial).
 
 *Originally Published February, 17, 2024*

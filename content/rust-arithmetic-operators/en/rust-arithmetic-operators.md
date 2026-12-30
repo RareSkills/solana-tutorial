@@ -1,6 +1,6 @@
 # Arithmetic and Basic Types in Solana and Rust
 
-![Hero image showing the Solana logo and a calculator](https://static.wixstatic.com/media/935a00_d380d746614c490b9722b0bd3c1ddf0d~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_d380d746614c490b9722b0bd3c1ddf0d~mv2.jpg)
+![Hero image showing the Solana logo and a calculator](https://cdn.rareskills.io/github-images/a1e0358451488ace-935a00_d380d746614c490b9722b0bd3c1ddf0d_mv2.jpg)
 
 Today we will learn how to create a Solana program that accomplishes the same things as the Solidity contract below. We will also learn how Solana handles arithmetic issues like overflow.
 
@@ -100,7 +100,7 @@ Transaction executed in slot 367357:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana test log screenshot](https://static.wixstatic.com/media/935a00_081ec643fd234a8c8dce3b34d4c5ecaa~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_081ec643fd234a8c8dce3b34d4c5ecaa~mv2.png) -->
+<!-- ![Solana test log screenshot](https://cdn.rareskills.io/github-images/f952b3d03dcc833d-935a00_081ec643fd234a8c8dce3b34d4c5ecaa_mv2.png) -->
 
 ### Passing a string
 
@@ -183,7 +183,7 @@ Transaction executed in slot 368489:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana test log screenshot](https://static.wixstatic.com/media/935a00_7a141f2236be45708917b8c2cf601121~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_7a141f2236be45708917b8c2cf601121~mv2.png) -->
+<!-- ![Solana test log screenshot](https://cdn.rareskills.io/github-images/1ec6f84abd2c76ab-935a00_7a141f2236be45708917b8c2cf601121_mv2.png) -->
 
 **Tip**: If you are stuck with an issue on your Anchor tests, try Googling for "[Solana web3 js](https://solana-labs.github.io/solana-web3.js/)" as it relates to your error. The Typescript library used by Anchor is the Solana Web3 JS library.
 
@@ -207,7 +207,7 @@ Arithmetic overflow was a common attack vector in Solidity until version 0.8.0 b
 
 If the key `overflow-checks` is set to `true` in the Cargo.toml file, then Rust will add overflow checks at the compiler level. See the screenshot of Cargo.toml next:
 
-![cargo.toml overflow-checks key set to true](https://static.wixstatic.com/media/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png/v1/fill/w_350,h_317,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_f7addf4ad1314e70acc2dc025aa2631d~mv2.png)
+![cargo.toml overflow-checks key set to true](https://cdn.rareskills.io/github-images/badc1fdfb9b80bb2-935a00_f7addf4ad1314e70acc2dc025aa2631d_mv2.png)
 
 If the Cargo.toml file is configured in this manner, you don't need to worry about overflow.
 
@@ -232,7 +232,7 @@ let xSafe: u64 = y.checked_add(z).unwrap(); // will panic if overflow happens
 
 You'll see the transaction fails (with a rather cryptic error message shown below) when the test runs. That's because Anchor turned on overflow protection:
 
-![Exercise 1 error message](https://static.wixstatic.com/media/935a00_2ed0f5f6e2bb4d858e556662dbe458a2~mv2.png/v1/fill/w_740,h_272,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_2ed0f5f6e2bb4d858e556662dbe458a2~mv2.png)
+![Exercise 1 error message](https://cdn.rareskills.io/github-images/89aa0fbdf349fdfb-935a00_2ed0f5f6e2bb4d858e556662dbe458a2_mv2.png)
 
 **Exercise 2**: Now change `overflow-checks` to `false`, then run the test again. You should see an underflow value of 18446744073709551615.
 
@@ -253,11 +253,11 @@ The Solana logs terminal also shows how many compute units were used. We've prov
 
 With overflow protection disabled consumes 824 compute units:
 
-![Solana log with overflow protection disabled](https://static.wixstatic.com/media/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_9a62a329009141ce921cc279c1c8caf5~mv2.png)
+![Solana log with overflow protection disabled](https://cdn.rareskills.io/github-images/a7b884111f6af4f5-935a00_9a62a329009141ce921cc279c1c8caf5_mv2.png)
 
 With overflow protection enabled in consumes 872 compute units:
 
-![Solana log with overflow protection enabled](https://static.wixstatic.com/media/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_77f7568de9da41e093468fdf5b8be9ee~mv2.png)
+![Solana log with overflow protection enabled](https://cdn.rareskills.io/github-images/fa3e88bb90e60ec3-935a00_77f7568de9da41e093468fdf5b8be9ee_mv2.png)
 
 As you can see, just doing a simple math operation takes up almost 1000 units. Since we have 200k units, we can only do a few hundred simple arithmetic operations within the per-transaction gas limit. So, while transactions on Solana are generally cheaper than on Ethereum, we are still limited by a relatively small compute unit cap and would not be able to carry out computationally intensive tasks like fluid dynamic simulations on the Solana chain.
 
@@ -313,7 +313,7 @@ Transaction executed in slot unspecified:
     Program 8o3ehd3XnyDocd9hG1uz5trbmSRB7gaLaE9BCXDpEnMY success
 ```
 
-<!-- ![Solana logs floats computational cost](https://static.wixstatic.com/media/935a00_c213af0c6371485a9eb71c345f08cc80~mv2.png/v1/fill/w_740,h_165,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_c213af0c6371485a9eb71c345f08cc80~mv2.png) -->
+<!-- ![Solana logs floats computational cost](https://cdn.rareskills.io/github-images/67c12d20fa031ab3-935a00_c213af0c6371485a9eb71c345f08cc80_mv2.png) -->
 
 **Exercise 4**: Build a calculator that does the +, -, x, and ÷. and also sqrt and log10.
 

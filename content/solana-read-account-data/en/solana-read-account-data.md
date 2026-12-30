@@ -1,6 +1,6 @@
 # Read account data with Solana web3 js and Anchor
 
-![Read Account Data](https://static.wixstatic.com/media/935a00_90cc4c7788d745c5b1b4a78fffcea8cf~mv2.jpg/v1/fill/w_1480,h_832,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_90cc4c7788d745c5b1b4a78fffcea8cf~mv2.jpg)
+![Read Account Data](https://cdn.rareskills.io/github-images/eb8925a5e28c5cb2-935a00_90cc4c7788d745c5b1b4a78fffcea8cf_mv2.jpg)
 This tutorial shows how to read account data directly from the Solana web3 Javascript client so that a web app could read it on the frontend.
 
 In the previous tutorial we used `solana account <account address>` to read the data we wrote, but this won't work if we are building a dApp on a website.
@@ -286,7 +286,7 @@ anchor test --skip-local-validator
 ```
 
 The expected output is as follows:
-![output](https://static.wixstatic.com/media/935a00_3fdf24ed318d4767b952aa9ae5bbc925~mv2.png/v1/fill/w_700,h_294,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/935a00_3fdf24ed318d4767b952aa9ae5bbc925~mv2.png)
+![output](https://cdn.rareskills.io/github-images/12262cea58f3bc84-935a00_3fdf24ed318d4767b952aa9ae5bbc925_mv2.png)
 
 **We can read an account created by another program using `fetch()` as long as we have an IDL that describes the account and its data matches the serialization format Anchor expects.**
 
@@ -307,7 +307,7 @@ console.log(accountInfo.data);
 ```
 
 Below we show the expected output of running the test again:
-![Expected output logs](https://static.wixstatic.com/media/935a00_7c3968c4f5cd4968849e1d30b5d24263~mv2.png/v1/fill/w_1480,h_586,al_c,q_90,usm_0.66_1.00_0.01,enc_auto/935a00_7c3968c4f5cd4968849e1d30b5d24263~mv2.png)
+![Expected output logs](https://cdn.rareskills.io/github-images/6b4b79082dac905d-935a00_7c3968c4f5cd4968849e1d30b5d24263_mv2.png)
 
 The first eight bytes are the account discriminator. The next eight bytes represent the `u64` value of `x` in little-endian format. The hexadecimal value `aa` is equivalent to the decimal value `170` we stored using `set()`.
 
@@ -317,6 +317,6 @@ The next step is to parse the data buffer, which is not something we will cover 
 Solana does not enforce a particular serialization format for account data. Anchor uses Borsh by default to serialize account structs. If a program uses a different serialization format, we will need to deserialize its account data according to that format.
 
 ## Continue learning Solana
-You can see the rest of our [Solana course](http://rareskills.io/solana-tutorial) here.
+You can see the rest of our [Solana course](https://rareskills.io/solana-tutorial) here.
 
 *Originally Published February, 26, 2024*

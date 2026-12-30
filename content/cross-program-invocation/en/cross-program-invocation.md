@@ -2,7 +2,7 @@
 
 Cross Program Invocation (CPI) is Solana's terminology for a program calling the public function of another program.
 
-We've already done CPI before when we sent a [transfer SOL transaction to the system program](https://www.rareskills.io/post/anchor-transfer-sol). Here is the relevant snippet by way of reminder:
+We've already done CPI before when we sent a [transfer SOL transaction to the system program](https://rareskills.io/post/anchor-transfer-sol). Here is the relevant snippet by way of reminder:
 
 ``` rust
 pub fn send_sol(ctx: Context<SendSol>, amount: u64) -> Result<()> {  
@@ -165,7 +165,7 @@ pub struct AliceOp<'info> {
 ```
 If we compare `ask_bob_to_add` to the code snippet at the top of this article where we showed how to transfer SOL, we see a lot of similarities.
 
-![Cross Program Invocation](https://static.wixstatic.com/media/706568_107fea85400047e19d4653970968b609~mv2.jpeg/v1/fill/w_1480,h_540,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/706568_107fea85400047e19d4653970968b609~mv2.jpeg)
+![Cross Program Invocation](https://cdn.rareskills.io/github-images/515b23cfe04b127d-706568_107fea85400047e19d4653970968b609_mv2.jpeg)
 
 To make a CPI, the following are required:
 - A reference to the target program (as an `AccountInfo`) (<span style="color: red">red box</span>)
@@ -304,6 +304,6 @@ pub struct AliceOp<'info> {
 We are able to make a CPI call to `Bob` in "one line." This could be handy if other parts of the Alice program made a CPI to Bob — moving the code to the `impl` would prevent us from copying and pasting the code to create the `CpiContext`.
 
 ## Learn more with RareSkills
-This tutorial is part of a series on [learning Solana development](https://www.rareskills.io/solana-tutorial).
+This tutorial is part of a series on [learning Solana development](https://rareskills.io/solana-tutorial).
 
 *Originally Published May, 17, 2024*
